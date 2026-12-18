@@ -1,0 +1,318 @@
+{
+ "segments": [
+  {
+   "seg": "DeLand–DeBary",
+   "s": 11.34137378304622,
+   "s_star": 9.45,
+   "ratio": 1.1998773535991276,
+   "level": 0,
+   "band": "in",
+   "P1": 82.2,
+   "P2": 10,
+   "P3": false,
+   "P3_Q": false,
+   "P3_Qb": false,
+   "grade": "Condicional"
+  },
+  {
+   "seg": "DeBary–Sanford",
+   "s": 3.2944837741842203,
+   "s_star": 9.45,
+   "ratio": 0.34854476609814056,
+   "level": 3,
+   "band": "below",
+   "P1": 100.0,
+   "P2": 12,
+   "P3": false,
+   "P3_Q": false,
+   "P3_Qb": true,
+   "grade": "Condicional"
+  },
+  {
+   "seg": "Sanford–Lake Mary",
+   "s": 3.979504647916048,
+   "s_star": 9.45,
+   "ratio": 0.4210175589763891,
+   "level": 3,
+   "band": "below",
+   "P1": 100.0,
+   "P2": 12,
+   "P3": false,
+   "P3_Q": false,
+   "P3_Qb": true,
+   "grade": "Condicional"
+  },
+  {
+   "seg": "Lake Mary–Longwood",
+   "s": 4.2897474388033885,
+   "s_star": 6.73,
+   "ratio": 0.6370197645954203,
+   "level": 2,
+   "band": "below",
+   "P1": 82.5,
+   "P2": 5,
+   "P3": false,
+   "P3_Q": false,
+   "P3_Qb": true,
+   "grade": "Condicional"
+  },
+  {
+   "seg": "Longwood–Altamonte Springs",
+   "s": 2.677161208999646,
+   "s_star": 3.17,
+   "ratio": 0.8432265212669139,
+   "level": 0,
+   "band": "in",
+   "P1": 93.0,
+   "P2": 17,
+   "P3": false,
+   "P3_Q": false,
+   "P3_Qb": false,
+   "grade": "Condicional"
+  },
+  {
+   "seg": "Altamonte Springs–Maitland",
+   "s": 2.023887814924651,
+   "s_star": 3.17,
+   "ratio": 0.6374647428314933,
+   "level": 2,
+   "band": "below",
+   "P1": 82.7,
+   "P2": 8,
+   "P3": true,
+   "P3_Q": true,
+   "P3_Qb": true,
+   "grade": "Condicional"
+  },
+  {
+   "seg": "Maitland–Winter Park",
+   "s": 2.6672207961181393,
+   "s_star": 3.17,
+   "ratio": 0.8400955855033699,
+   "level": 0,
+   "band": "in",
+   "P1": 92.7,
+   "P2": 16,
+   "P3": true,
+   "P3_Q": true,
+   "P3_Qb": true,
+   "grade": "Probable"
+  },
+  {
+   "seg": "Winter Park–AdventHealth",
+   "s": 2.055360990192133,
+   "s_star": 3.17,
+   "ratio": 0.6473778612514107,
+   "level": 1,
+   "band": "below",
+   "P1": 79.8,
+   "P2": 3,
+   "P3": true,
+   "P3_Q": true,
+   "P3_Qb": true,
+   "grade": "Frágil"
+  },
+  {
+   "seg": "AdventHealth–LYNX Central",
+   "s": 1.8022030792069301,
+   "s_star": 3.17,
+   "ratio": 0.5676406142400449,
+   "level": 3,
+   "band": "below",
+   "P1": 97.5,
+   "P2": 9,
+   "P3": true,
+   "P3_Q": true,
+   "P3_Qb": true,
+   "grade": "Condicional"
+  },
+  {
+   "seg": "LYNX Central–Church Street",
+   "s": 0.6667829433654743,
+   "s_star": 3.17,
+   "ratio": 0.21001688650056072,
+   "level": 3,
+   "band": "below",
+   "P1": 100.0,
+   "P2": 18,
+   "P3": true,
+   "P3_Q": true,
+   "P3_Qb": true,
+   "grade": "Robusto"
+  },
+  {
+   "seg": "Church Street–Orlando Health",
+   "s": 0.8884232237178686,
+   "s_star": 3.17,
+   "ratio": 0.2798270129680691,
+   "level": 3,
+   "band": "below",
+   "P1": 100.0,
+   "P2": 18,
+   "P3": true,
+   "P3_Q": true,
+   "P3_Qb": true,
+   "grade": "Robusto"
+  },
+  {
+   "seg": "Orlando Health–Sand Lake Road",
+   "s": 5.1208742105122464,
+   "s_star": 3.17,
+   "ratio": 1.612923768602336,
+   "level": 2,
+   "band": "above",
+   "P1": 95.5,
+   "P2": 18,
+   "P3": true,
+   "P3_Q": true,
+   "P3_Qb": true,
+   "grade": "Robusto"
+  },
+  {
+   "seg": "Sand Lake Road–Meadow Woods",
+   "s": 4.624659346244698,
+   "s_star": 3.17,
+   "ratio": 1.456630777208812,
+   "level": 1,
+   "band": "above",
+   "P1": 74.9,
+   "P2": 13,
+   "P3": false,
+   "P3_Q": true,
+   "P3_Qb": false,
+   "grade": "Condicional"
+  },
+  {
+   "seg": "Meadow Woods–Tupperware",
+   "s": 3.1527031796679634,
+   "s_star": 6.73,
+   "ratio": 0.46817074105219064,
+   "level": 3,
+   "band": "below",
+   "P1": 100.0,
+   "P2": 12,
+   "P3": true,
+   "P3_Q": true,
+   "P3_Qb": true,
+   "grade": "Condicional"
+  },
+  {
+   "seg": "Tupperware–Kissimmee",
+   "s": 3.5127275757879297,
+   "s_star": 6.73,
+   "ratio": 0.5216337151169117,
+   "level": 3,
+   "band": "below",
+   "P1": 100.0,
+   "P2": 11,
+   "P3": false,
+   "P3_Q": false,
+   "P3_Qb": false,
+   "grade": "Condicional"
+  },
+  {
+   "seg": "Kissimmee–Poinciana",
+   "s": 5.4445505970326575,
+   "s_star": 9.45,
+   "ratio": 0.5760142542581318,
+   "level": 3,
+   "band": "below",
+   "P1": 96.5,
+   "P2": 11,
+   "P3": false,
+   "P3_Q": false,
+   "P3_Qb": false,
+   "grade": "Condicional"
+  }
+ ],
+ "n_scenarios": 18,
+ "P2_cuts": {
+  "robust": 18,
+  "probable": 13,
+  "fragile_below": 9.0
+ },
+ "FC": 0.5,
+ "FA": 0.25,
+ "grades": {
+  "Robusto": 3,
+  "Probable": 1,
+  "Condicional": 11,
+  "Frágil": 1
+ },
+ "DQ_inputs": {
+  "s": {
+   "level": 2,
+   "age": 1,
+   "gran": 1,
+   "verif": 1,
+   "note": "GTFS stops.txt FDOT/SunRail 2026; public per-station coordinates (C1)"
+  },
+  "tau": {
+   "level": 3,
+   "age": 1,
+   "gran": 2,
+   "verif": 1,
+   "note": "GTFS stop_times 2026, regression script (C2)"
+  },
+  "L": {
+   "level": 3,
+   "age": 2,
+   "gran": 2,
+   "verif": 1,
+   "note": "NTD agency profiles 2022-2023 (C3)"
+  },
+  "v": {
+   "level": 4,
+   "age": 2,
+   "gran": 4,
+   "verif": 1,
+   "note": "TCQSM 2026, NTD 2024 LYNX, NHTS 2022 (C18); worst age and granularity"
+  },
+  "v_cap": {
+   "level": 4,
+   "age": 2,
+   "gran": 4,
+   "verif": 1,
+   "note": "TCQSM 2026 bike, NHTS 2022 car"
+  },
+  "B": {
+   "level": 3,
+   "age": 3,
+   "gran": 2,
+   "verif": 3,
+   "note": "MetroPlan Orlando & FSU 2018 survey (C14, secondary)"
+  },
+  "v_Q": {
+   "level": 3,
+   "age": 1,
+   "gran": 1,
+   "verif": 1,
+   "note": "variant Q: CFCRC 2025-2026 parking and bus by station; result kept at L1 (C6, C7)"
+  }
+ },
+ "q": {
+  "s": 0.938,
+  "tau": 0.812,
+  "L": 0.75,
+  "v": 0.562,
+  "v_cap": 0.562,
+  "B": 0.562,
+  "v_Q": 0.875
+ },
+ "DQ_semaforo": {
+  "value": 0.562,
+  "label": "Provisional bajo",
+  "limiting": "v"
+ },
+ "DQ_gap": {
+  "value": 0.562,
+  "label": "Provisional bajo",
+  "limiting": "v_cap"
+ },
+ "DQ_semaforo_Q": {
+  "value": 0.75,
+  "label": "Provisional alto",
+  "limiting": "L"
+ },
+ "DQ_mean_inputs": 0.725
+}

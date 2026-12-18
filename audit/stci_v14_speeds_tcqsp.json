@@ -1,0 +1,187 @@
+{
+ "params": {
+  "V": {
+   "S": 3,
+   "M": 13.496412870351739,
+   "L": 26.59
+  },
+  "VCAP": {
+   "S": 13.5,
+   "M": 26.59,
+   "L": 26.59
+  },
+  "VCAR": 26.59,
+  "VO_Q": 3.0,
+  "VO_Q2": 2.0
+ },
+ "base": {
+  "stci": 41.8,
+  "inb": 3
+ },
+ "s_star": {
+  "S": 3.17,
+  "M": 6.73,
+  "L": 9.45
+ },
+ "gap_budget_min": {
+  "DeLand–DeBary": 12.8,
+  "Orlando Health–Sand Lake Road": 11.4,
+  "Sand Lake Road–Meadow Woods": 10.3
+ },
+ "Q": {
+  "stci": 57.3,
+  "inb": 6,
+  "v": {
+   "DeLand": 26.6,
+   "DeBary": 8.2,
+   "Sanford": 4.7,
+   "Lake Mary": 8.0,
+   "Longwood": 10.0,
+   "Altamonte Springs": 5.0,
+   "Maitland": 19.1,
+   "Winter Park": 3,
+   "AdventHealth": 3,
+   "LYNX Central": 3,
+   "Church Street": 3,
+   "Orlando Health": 3,
+   "Sand Lake Road": 3.1,
+   "Meadow Woods": 6.9,
+   "Tupperware": 6.3,
+   "Kissimmee": 20.0,
+   "Poinciana": 6.3
+  }
+ },
+ "Q2": {
+  "stci": 57.8,
+  "inb": 7
+ },
+ "Q_band_changes": [
+  [
+   "DeLand–DeBary",
+   "in",
+   "above"
+  ],
+  [
+   "DeBary–Sanford",
+   "below",
+   "in"
+  ],
+  [
+   "Sanford–Lake Mary",
+   "below",
+   "in"
+  ],
+  [
+   "Lake Mary–Longwood",
+   "below",
+   "in"
+  ],
+  [
+   "Longwood–Altamonte Springs",
+   "in",
+   "below"
+  ],
+  [
+   "Tupperware–Kissimmee",
+   "below",
+   "in"
+  ],
+  [
+   "Kissimmee–Poinciana",
+   "below",
+   "in"
+  ]
+ ],
+ "Q_same": [
+  [
+   "LYNX Central–Church Street",
+   "below"
+  ],
+  [
+   "Church Street–Orlando Health",
+   "below"
+  ],
+  [
+   "Orlando Health–Sand Lake Road",
+   "above"
+  ]
+ ],
+ "Q_attr": {
+  "DeBary": -2.3,
+  "Sanford": 12.1,
+  "Lake Mary": 7.5,
+  "Longwood": 1.4,
+  "Altamonte Springs": -2.0,
+  "Maitland": 0.0,
+  "Sand Lake Road": 0.2,
+  "Meadow Woods": 3.9,
+  "Tupperware": 9.1,
+  "Kissimmee": 1.8,
+  "Poinciana": 3.5
+ },
+ "Q_mc": [
+  51.9,
+  58.8,
+  65.4
+ ],
+ "airport": {
+  "A": {
+   "bus_upper": 0.96,
+   "drive": 0.04,
+   "v": 3.1
+  },
+  "B": {
+   "bus_upper": 0.71,
+   "drive": 0.29,
+   "v": 4.1
+  },
+  "C": {
+   "bus_upper": 0.46,
+   "drive": 0.54,
+   "v": 5.8
+  }
+ },
+ "airport_sweep": {
+  "3": {
+   "stci": 41.8,
+   "slmw": "above",
+   "ohsl": "above"
+  },
+  "6": {
+   "stci": 43.6,
+   "slmw": "in",
+   "ohsl": "above"
+  },
+  "8": {
+   "stci": 43.4,
+   "slmw": "in",
+   "ohsl": "above"
+  },
+  "10": {
+   "stci": 43.0,
+   "slmw": "in",
+   "ohsl": "above"
+  },
+  "15": {
+   "stci": 41.8,
+   "slmw": "below",
+   "ohsl": "above"
+  },
+  "20": {
+   "stci": 41.8,
+   "slmw": "below",
+   "ohsl": "above"
+  },
+  "26.59": {
+   "stci": 41.8,
+   "slmw": "below",
+   "ohsl": "above"
+  }
+ },
+ "fta2019_mix_vef": {
+  "traditional": 10.6,
+  "northern": 9.0
+ },
+ "example_half_car": 5.4,
+ "example_shortening": 0.55
+}

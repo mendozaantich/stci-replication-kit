@@ -1,0 +1,295 @@
+{
+ "feed": "Rio Metro / Transnnovation GTFS, feed_version 20261023 (valid 2026-08-17 to 2027-05-31)",
+ "stations": [
+  "Belen",
+  "Los Lunas",
+  "Isleta Pueblo",
+  "Bernalillo County",
+  "Downtown Albuquerque",
+  "Montaño",
+  "Los Ranchos/Journal Center",
+  "Sandia Pueblo",
+  "Downtown Bernalillo",
+  "Sandoval County/U.S. 550",
+  "Kewa",
+  "Santa Fe County/N.M. 599",
+  "Zia Road",
+  "South Capitol",
+  "Santa Fe Depot"
+ ],
+ "tiers": {
+  "Belen": "L",
+  "Los Lunas": "L",
+  "Isleta Pueblo": "S",
+  "Bernalillo County": "S",
+  "Downtown Albuquerque": "S",
+  "Montaño": "S",
+  "Los Ranchos/Journal Center": "S",
+  "Sandia Pueblo": "S",
+  "Downtown Bernalillo": "L",
+  "Sandoval County/U.S. 550": "L",
+  "Kewa": "L",
+  "Santa Fe County/N.M. 599": "S",
+  "Zia Road": "S",
+  "South Capitol": "S",
+  "Santa Fe Depot": "S"
+ },
+ "dist_centre": {
+  "Belen": 29.8,
+  "Los Lunas": 20.3,
+  "Isleta Pueblo": 9.6,
+  "Bernalillo County": 3.7,
+  "Downtown Albuquerque": 0.0,
+  "Montaño": 3.8,
+  "Los Ranchos/Journal Center": 6.6,
+  "Sandia Pueblo": 9.2,
+  "Downtown Bernalillo": 16.2,
+  "Sandoval County/U.S. 550": 17.2,
+  "Kewa": 24.3,
+  "Santa Fe County/N.M. 599": 9.1,
+  "Zia Road": 2.7,
+  "South Capitol": 1.0,
+  "Santa Fe Depot": 0.0
+ },
+ "tau": {
+  "dwell": 0.0,
+  "intercept": 4.73,
+  "slope_min_per_mi": 0.8,
+  "tau": 4.73,
+  "lo": 4.44,
+  "hi": 5.02,
+  "n_obs": 422
+ },
+ "L_by_year": {
+  "2022": 49.7,
+  "2023": 49.1,
+  "2024": 49.6
+ },
+ "L": 49.6,
+ "s_star": {
+  "S": 6.85,
+  "M": 14.53,
+  "L": 20.39
+ },
+ "rows": [
+  {
+   "seg": "Belen–Los Lunas",
+   "s": 9.56,
+   "st": 20.39,
+   "ratio": 0.469,
+   "e": 0.301,
+   "lvl": 3,
+   "band": "below",
+   "c": 0
+  },
+  {
+   "seg": "Los Lunas–Isleta Pueblo",
+   "s": 10.79,
+   "st": 6.85,
+   "ratio": 1.575,
+   "e": 0.105,
+   "lvl": 2,
+   "band": "above",
+   "c": 0.58
+  },
+  {
+   "seg": "Isleta Pueblo–Bernalillo County",
+   "s": 5.85,
+   "st": 6.85,
+   "ratio": 0.854,
+   "e": 0.012,
+   "lvl": 0,
+   "band": "in",
+   "c": 0.95
+  },
+  {
+   "seg": "Bernalillo County–Downtown Albuquerque",
+   "s": 3.72,
+   "st": 6.85,
+   "ratio": 0.542,
+   "e": 0.193,
+   "lvl": 3,
+   "band": "below",
+   "c": 0.228
+  },
+  {
+   "seg": "Downtown Albuquerque–Montaño",
+   "s": 3.79,
+   "st": 6.85,
+   "ratio": 0.553,
+   "e": 0.18,
+   "lvl": 3,
+   "band": "below",
+   "c": 0.279
+  },
+  {
+   "seg": "Montaño–Los Ranchos/Journal Center",
+   "s": 2.85,
+   "st": 6.85,
+   "ratio": 0.417,
+   "e": 0.409,
+   "lvl": 3,
+   "band": "below",
+   "c": 0
+  },
+  {
+   "seg": "Los Ranchos/Journal Center–Sandia Pueblo",
+   "s": 2.61,
+   "st": 6.85,
+   "ratio": 0.382,
+   "e": 0.501,
+   "lvl": 3,
+   "band": "below",
+   "c": 0
+  },
+  {
+   "seg": "Sandia Pueblo–Downtown Bernalillo",
+   "s": 7.04,
+   "st": 6.85,
+   "ratio": 1.027,
+   "e": 0.0,
+   "lvl": 0,
+   "band": "in",
+   "c": 0.999
+  },
+  {
+   "seg": "Downtown Bernalillo–Sandoval County/U.S. 550",
+   "s": 0.97,
+   "st": 20.39,
+   "ratio": 0.047,
+   "e": 9.585,
+   "lvl": 3,
+   "band": "below",
+   "c": 0
+  },
+  {
+   "seg": "Sandoval County/U.S. 550–Kewa",
+   "s": 18.2,
+   "st": 20.39,
+   "ratio": 0.892,
+   "e": 0.006,
+   "lvl": 0,
+   "band": "in",
+   "c": 0.974
+  },
+  {
+   "seg": "Kewa–Santa Fe County/N.M. 599",
+   "s": 15.7,
+   "st": 6.85,
+   "ratio": 2.293,
+   "e": 0.365,
+   "lvl": 3,
+   "band": "above",
+   "c": 0
+  },
+  {
+   "seg": "Santa Fe County/N.M. 599–Zia Road",
+   "s": 6.94,
+   "st": 6.85,
+   "ratio": 1.014,
+   "e": 0.0,
+   "lvl": 0,
+   "band": "in",
+   "c": 1.0
+  },
+  {
+   "seg": "Zia Road–South Capitol",
+   "s": 1.82,
+   "st": 6.85,
+   "ratio": 0.266,
+   "e": 1.01,
+   "lvl": 3,
+   "band": "below",
+   "c": 0
+  },
+  {
+   "seg": "South Capitol–Santa Fe Depot",
+   "s": 1.02,
+   "st": 6.85,
+   "ratio": 0.149,
+   "e": 2.437,
+   "lvl": 3,
+   "band": "below",
+   "c": 0
+  }
+ ],
+ "stci": 35.8,
+ "bands": {
+  "below": 8,
+  "above": 2,
+  "in": 4
+ },
+ "levels": [
+  4,
+  0,
+  1,
+  9
+ ],
+ "mc": {
+  "p5": 32.3,
+  "p50": 36.2,
+  "p95": 38.9
+ },
+ "P1": {
+  "Belen–Los Lunas": 100.0,
+  "Los Lunas–Isleta Pueblo": 98.8,
+  "Isleta Pueblo–Bernalillo County": 100.0,
+  "Bernalillo County–Downtown Albuquerque": 100.0,
+  "Downtown Albuquerque–Montaño": 100.0,
+  "Montaño–Los Ranchos/Journal Center": 100.0,
+  "Los Ranchos/Journal Center–Sandia Pueblo": 100.0,
+  "Sandia Pueblo–Downtown Bernalillo": 100.0,
+  "Downtown Bernalillo–Sandoval County/U.S. 550": 100.0,
+  "Sandoval County/U.S. 550–Kewa": 100.0,
+  "Kewa–Santa Fe County/N.M. 599": 100.0,
+  "Santa Fe County/N.M. 599–Zia Road": 100.0,
+  "Zia Road–South Capitol": 100.0,
+  "South Capitol–Santa Fe Depot": 100.0
+ },
+ "q": {
+  "s": 0.938,
+  "tau": 0.812,
+  "L": 0.812,
+  "v": 0.5
+ },
+ "DQ": 0.5,
+ "DQ_label": "Provisional bajo",
+ "sens": {
+  "tau_lo": {
+   "stci": 36.6,
+   "below": 8,
+   "above": 2,
+   "in": 4
+  },
+  "tau_hi": {
+   "stci": 34.8,
+   "below": 8,
+   "above": 2,
+   "in": 4
+  },
+  "v0.7": {
+   "stci": 39.9,
+   "below": 8,
+   "above": 2,
+   "in": 4
+  },
+  "v1.3": {
+   "stci": 31.8,
+   "below": 8,
+   "above": 2,
+   "in": 4
+  },
+  "L_half_24.8": {
+   "stci": 45.1,
+   "below": 6,
+   "above": 4,
+   "in": 4
+  },
+  "emax0.15": {
+   "stci": 29.8,
+   "below": 8,
+   "above": 2,
+   "in": 4
+  }
+ }
+}

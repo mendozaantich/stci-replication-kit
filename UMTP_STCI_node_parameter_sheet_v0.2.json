@@ -1,0 +1,3141 @@
+{
+ "id": "UMTP_STCI_node_parameter_sheet",
+ "version": "0.2",
+ "date": "2026-11-28",
+ "status": "TEMPLATE_L0_DEFAULTS_B_AT_L1",
+ "purpose": "One record per station for the STCI local calibration protocol v0.1 (sheet v0.2: B at L1, corridor-level evidence notes added). Every value is an L0 placeholder until an analyst replaces it with local evidence (L1-L3) and fills date, analyst and source.",
+ "rules": {
+  "central_percentile": "P50 (author accepted 2026-10-13)",
+  "slow_user_percentile": "P15 (author accepted 2026-10-13)",
+  "segment_combination": "segment takes the parameters of the end node with the lower v_ef; tau and B from that node (author 2026-10-13)",
+  "review": "annual full check plus event triggers; quarterly drift monitoring where feeds exist (proposal, see K56)",
+  "levels": "L0 reference/default; L1 published local source; L2 local administrative or survey data; L3 field-observed",
+  "provisional_rule": "a result with any L0 critical input (v_ef, tau, B) is reported as provisional (v0.2: B at L1 corridor-level; v_ef remains L0, so results stay provisional)"
+ },
+ "run_with": "umtp_stci_sunrail_run.load_sheet(path) then run(node_params=...)",
+ "nodes": [
+  {
+   "node": "DeLand",
+   "lat": 29.01783,
+   "lon": -81.35266,
+   "coord_source": "P1",
+   "hub_size": {
+    "value": "L",
+    "level": "L0",
+    "source": "R1 distance proxy to downtown Orlando (tier default, not evidence)"
+   },
+   "context_class": {
+    "value": null,
+    "level": null,
+    "source": "to fill: TCRP 153 location type"
+   },
+   "v_ef_mph": {
+    "value": 20,
+    "unit": "mph",
+    "level": "L0",
+    "source": "Tier default for L (placeholder; replace with harmonic v_ef from mode shares and local speeds)",
+    "date": null,
+    "analyst": null,
+    "corridor_evidence": "Corridor-level reference, not used as the node value: FTA (2019) Before-and-After Study, SunRail Phase I, 2016 access from home by market: traditional (suburb-downtown, 50% of trips) 66% car (park, drop-off, pick-up), 17% walk, 17% bus; northern suburbs 61/23/15. Harmonic v_ef with car 20 mph and other modes 4 mph = 7.8-8.5 mph at suburban nodes (vs tier default 20). Variant Q estimates v_ef by node."
+   },
+   "tau_min": {
+    "value": 3.0,
+    "unit": "min",
+    "level": "L1",
+    "range": [
+     2.3,
+     3.8
+    ],
+    "source": "SunRail GTFS (public schedule feed): scheduled dwell 0.5 min + intercept 2.53 min of the run-time vs route-distance fit (90% bootstrap CI 1.83-3.28 min); intercept includes timetable slack, so the value is an upper-biased bound for the kinematic loss; same value for every node (system-wide fit)",
+    "date": "2026-10-18",
+    "analyst": "J. Mendoza / Claude"
+   },
+   "L_mi": {
+    "value": 16.8,
+    "unit": "mi",
+    "level": "L1",
+    "range": [
+     15.4,
+     17.0
+    ],
+    "source": "FTA National Transit Database, SunRail (NTD ID 40232) Annual Agency Profiles: average passenger trip length = PMT/UPT = 17.04 mi (2022: 14,803,269/868,700) and 16.79 mi (2023: 16,823,179/1,001,878); 15.37 mi in 2014 (12 stations). Central 16.8 mi; range 15.4-17.0 mi. System-wide value applied to every node; the per-node pattern is NOT evidenced (LODES 8 commute-market L by node is a lower bound, system mean 8.4 mi; scaled to 16.8 it is run as sensitivity variant P)",
+    "date": "2026-10-20",
+    "analyst": "J. Mendoza / Claude",
+    "scope": "agency-wide (NTD), same value for all nodes; node-level evidence (L2) would need origin-destination or station-to-station ridership data"
+   },
+   "B_min_P50": {
+    "value": 10.0,
+    "unit": "min",
+    "level": "L1",
+    "source": "MetroPlan Orlando and Florida State University (2018, November), Transit-oriented development & SunRail riders: what's the connection? Two catchment areas, a 10-minute walk and a 10-minute drive; 75% of daily walkers and 68% of frequent drivers live within them (Phase 1 survey, possible sampling bias per the report). Corridor-level value applied to every node and every mode; replaces the v0.1 placeholders (car 10 / bike 15 min). Node-level P50 still to fill (L2).",
+    "date": "2026-11-28",
+    "analyst": "J. Mendoza / Claude",
+    "scope": "corridor-level (Phase 1 survey), same value for all nodes"
+   },
+   "B_min_P15": {
+    "value": null,
+    "unit": "min",
+    "level": null,
+    "source": "to fill: P15 of local access-time distribution (slow-user case)"
+   },
+   "slow_user_v_mph": {
+    "value": null,
+    "unit": "mph",
+    "level": null,
+    "source": "to fill: P15 local access speed (car: congested peak, or bus/paratransit)"
+   },
+   "access_modes": [
+    {
+     "mode": "walk",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "wheelchair_or_mobility_aid",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "bike",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "bus",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "car_drive",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "car_dropoff",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    }
+   ],
+   "population_modifiers": {
+    "share_65_plus": null,
+    "share_disability": null,
+    "care_facility_in_catchment": null,
+    "school_or_hospital_in_catchment": null,
+    "posted_speed_mph": null,
+    "county": null,
+    "notes": ""
+   },
+   "m1_type": "rail_to_rail_interchange",
+   "calibration_status": "PROVISIONAL (v_ef at L0; B at L1 corridor-level; tau and L at L1, agency-wide)",
+   "date": null,
+   "analyst": null,
+   "next_review": null,
+   "review_trigger": null,
+   "v_cap_mph": {
+    "value": 20.0,
+    "unit": "mph",
+    "level": "L0",
+    "source": "Fastest realistic access mode of the node (bike 10 mph for S, car 20 mph for M/L): used only for the GAP cap s_cap = 2*v_cap*B; placeholder",
+    "date": null,
+    "analyst": null
+   },
+   "parking_capacity": {
+    "value": 100,
+    "unit": "spaces",
+    "level": "L1",
+    "source": "Votran (2025), SunRail page: approximately 100 spaces (public secondary source)",
+    "date": "2026-11-28",
+    "analyst": "J. Mendoza / Claude"
+   }
+  },
+  {
+   "node": "DeBary",
+   "lat": 28.855694,
+   "lon": -81.323413,
+   "coord_source": "P1",
+   "hub_size": {
+    "value": "L",
+    "level": "L0",
+    "source": "R1 distance proxy to downtown Orlando (tier default, not evidence)"
+   },
+   "context_class": {
+    "value": null,
+    "level": null,
+    "source": "to fill: TCRP 153 location type"
+   },
+   "v_ef_mph": {
+    "value": 20,
+    "unit": "mph",
+    "level": "L0",
+    "source": "Tier default for L (placeholder; replace with harmonic v_ef from mode shares and local speeds)",
+    "date": null,
+    "analyst": null,
+    "corridor_evidence": "Corridor-level reference, not used as the node value: FTA (2019) Before-and-After Study, SunRail Phase I, 2016 access from home by market: traditional (suburb-downtown, 50% of trips) 66% car (park, drop-off, pick-up), 17% walk, 17% bus; northern suburbs 61/23/15. Harmonic v_ef with car 20 mph and other modes 4 mph = 7.8-8.5 mph at suburban nodes (vs tier default 20). Variant Q estimates v_ef by node."
+   },
+   "tau_min": {
+    "value": 3.0,
+    "unit": "min",
+    "level": "L1",
+    "range": [
+     2.3,
+     3.8
+    ],
+    "source": "SunRail GTFS (public schedule feed): scheduled dwell 0.5 min + intercept 2.53 min of the run-time vs route-distance fit (90% bootstrap CI 1.83-3.28 min); intercept includes timetable slack, so the value is an upper-biased bound for the kinematic loss; same value for every node (system-wide fit)",
+    "date": "2026-10-18",
+    "analyst": "J. Mendoza / Claude"
+   },
+   "L_mi": {
+    "value": 16.8,
+    "unit": "mi",
+    "level": "L1",
+    "range": [
+     15.4,
+     17.0
+    ],
+    "source": "FTA National Transit Database, SunRail (NTD ID 40232) Annual Agency Profiles: average passenger trip length = PMT/UPT = 17.04 mi (2022: 14,803,269/868,700) and 16.79 mi (2023: 16,823,179/1,001,878); 15.37 mi in 2014 (12 stations). Central 16.8 mi; range 15.4-17.0 mi. System-wide value applied to every node; the per-node pattern is NOT evidenced (LODES 8 commute-market L by node is a lower bound, system mean 8.4 mi; scaled to 16.8 it is run as sensitivity variant P)",
+    "date": "2026-10-20",
+    "analyst": "J. Mendoza / Claude",
+    "scope": "agency-wide (NTD), same value for all nodes; node-level evidence (L2) would need origin-destination or station-to-station ridership data",
+    "sensitivity_variant_O": {
+     "value": 21.4,
+     "unit": "mi",
+     "level": "L1",
+     "source": "Ulak et al. (2022), TRIP 16, 100720, Table 1: estimated OD flows (IBB model on boardings/alightings, no survey), Jul 2015-Jun 2017, AM+midday+PM; mean trip length of trips boarding or alighting at the node, straight-line distances scaled to 32 route mi; system mean 12.5 mi (below NTD ~15.4 for the same years: unresolved). Transcription: claude/UMTP_ulak2022_table1_OD_transcription.csv",
+     "date": "2026-11-28",
+     "analyst": "J. Mendoza / Claude",
+     "use": "sensitivity only (variant O); never the reference"
+    }
+   },
+   "B_min_P50": {
+    "value": 10.0,
+    "unit": "min",
+    "level": "L1",
+    "source": "MetroPlan Orlando and Florida State University (2018, November), Transit-oriented development & SunRail riders: what's the connection? Two catchment areas, a 10-minute walk and a 10-minute drive; 75% of daily walkers and 68% of frequent drivers live within them (Phase 1 survey, possible sampling bias per the report). Corridor-level value applied to every node and every mode; replaces the v0.1 placeholders (car 10 / bike 15 min). Node-level P50 still to fill (L2).",
+    "date": "2026-11-28",
+    "analyst": "J. Mendoza / Claude",
+    "scope": "corridor-level (Phase 1 survey), same value for all nodes"
+   },
+   "B_min_P15": {
+    "value": null,
+    "unit": "min",
+    "level": null,
+    "source": "to fill: P15 of local access-time distribution (slow-user case)"
+   },
+   "slow_user_v_mph": {
+    "value": null,
+    "unit": "mph",
+    "level": null,
+    "source": "to fill: P15 local access speed (car: congested peak, or bus/paratransit)"
+   },
+   "access_modes": [
+    {
+     "mode": "walk",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "wheelchair_or_mobility_aid",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "bike",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "bus",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "car_drive",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "car_dropoff",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    }
+   ],
+   "population_modifiers": {
+    "share_65_plus": null,
+    "share_disability": null,
+    "care_facility_in_catchment": null,
+    "school_or_hospital_in_catchment": null,
+    "posted_speed_mph": null,
+    "county": null,
+    "notes": ""
+   },
+   "m1_type": "bus_connected",
+   "calibration_status": "PROVISIONAL (v_ef at L0; B at L1 corridor-level; tau and L at L1, agency-wide)",
+   "date": null,
+   "analyst": null,
+   "next_review": null,
+   "review_trigger": null,
+   "v_cap_mph": {
+    "value": 20.0,
+    "unit": "mph",
+    "level": "L0",
+    "source": "Fastest realistic access mode of the node (bike 10 mph for S, car 20 mph for M/L): used only for the GAP cap s_cap = 2*v_cap*B; placeholder",
+    "date": null,
+    "analyst": null
+   },
+   "parking_capacity": {
+    "value": 486,
+    "unit": "spaces",
+    "level": "L1",
+    "source": "SunRail press release, 10 Jul 2017: lot expanded from 275 to 486 spaces",
+    "date": "2026-11-28",
+    "analyst": "J. Mendoza / Claude"
+   }
+  },
+  {
+   "node": "Sanford",
+   "lat": 28.813476,
+   "lon": -81.298115,
+   "coord_source": "P1",
+   "hub_size": {
+    "value": "L",
+    "level": "L0",
+    "source": "R1 distance proxy to downtown Orlando (tier default, not evidence)"
+   },
+   "context_class": {
+    "value": null,
+    "level": null,
+    "source": "to fill: TCRP 153 location type"
+   },
+   "v_ef_mph": {
+    "value": 20,
+    "unit": "mph",
+    "level": "L0",
+    "source": "Tier default for L (placeholder; replace with harmonic v_ef from mode shares and local speeds)",
+    "date": null,
+    "analyst": null,
+    "corridor_evidence": "Corridor-level reference, not used as the node value: FTA (2019) Before-and-After Study, SunRail Phase I, 2016 access from home by market: traditional (suburb-downtown, 50% of trips) 66% car (park, drop-off, pick-up), 17% walk, 17% bus; northern suburbs 61/23/15. Harmonic v_ef with car 20 mph and other modes 4 mph = 7.8-8.5 mph at suburban nodes (vs tier default 20). Variant Q estimates v_ef by node."
+   },
+   "tau_min": {
+    "value": 3.0,
+    "unit": "min",
+    "level": "L1",
+    "range": [
+     2.3,
+     3.8
+    ],
+    "source": "SunRail GTFS (public schedule feed): scheduled dwell 0.5 min + intercept 2.53 min of the run-time vs route-distance fit (90% bootstrap CI 1.83-3.28 min); intercept includes timetable slack, so the value is an upper-biased bound for the kinematic loss; same value for every node (system-wide fit)",
+    "date": "2026-10-18",
+    "analyst": "J. Mendoza / Claude"
+   },
+   "L_mi": {
+    "value": 16.8,
+    "unit": "mi",
+    "level": "L1",
+    "range": [
+     15.4,
+     17.0
+    ],
+    "source": "FTA National Transit Database, SunRail (NTD ID 40232) Annual Agency Profiles: average passenger trip length = PMT/UPT = 17.04 mi (2022: 14,803,269/868,700) and 16.79 mi (2023: 16,823,179/1,001,878); 15.37 mi in 2014 (12 stations). Central 16.8 mi; range 15.4-17.0 mi. System-wide value applied to every node; the per-node pattern is NOT evidenced (LODES 8 commute-market L by node is a lower bound, system mean 8.4 mi; scaled to 16.8 it is run as sensitivity variant P)",
+    "date": "2026-10-20",
+    "analyst": "J. Mendoza / Claude",
+    "scope": "agency-wide (NTD), same value for all nodes; node-level evidence (L2) would need origin-destination or station-to-station ridership data",
+    "sensitivity_variant_O": {
+     "value": 16.3,
+     "unit": "mi",
+     "level": "L1",
+     "source": "Ulak et al. (2022), TRIP 16, 100720, Table 1: estimated OD flows (IBB model on boardings/alightings, no survey), Jul 2015-Jun 2017, AM+midday+PM; mean trip length of trips boarding or alighting at the node, straight-line distances scaled to 32 route mi; system mean 12.5 mi (below NTD ~15.4 for the same years: unresolved). Transcription: claude/UMTP_ulak2022_table1_OD_transcription.csv",
+     "date": "2026-11-28",
+     "analyst": "J. Mendoza / Claude",
+     "use": "sensitivity only (variant O); never the reference"
+    }
+   },
+   "B_min_P50": {
+    "value": 10.0,
+    "unit": "min",
+    "level": "L1",
+    "source": "MetroPlan Orlando and Florida State University (2018, November), Transit-oriented development & SunRail riders: what's the connection? Two catchment areas, a 10-minute walk and a 10-minute drive; 75% of daily walkers and 68% of frequent drivers live within them (Phase 1 survey, possible sampling bias per the report). Corridor-level value applied to every node and every mode; replaces the v0.1 placeholders (car 10 / bike 15 min). Node-level P50 still to fill (L2).",
+    "date": "2026-11-28",
+    "analyst": "J. Mendoza / Claude",
+    "scope": "corridor-level (Phase 1 survey), same value for all nodes"
+   },
+   "B_min_P15": {
+    "value": null,
+    "unit": "min",
+    "level": null,
+    "source": "to fill: P15 of local access-time distribution (slow-user case)"
+   },
+   "slow_user_v_mph": {
+    "value": null,
+    "unit": "mph",
+    "level": null,
+    "source": "to fill: P15 local access speed (car: congested peak, or bus/paratransit)"
+   },
+   "access_modes": [
+    {
+     "mode": "walk",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "wheelchair_or_mobility_aid",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "bike",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "bus",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "car_drive",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "car_dropoff",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    }
+   ],
+   "population_modifiers": {
+    "share_65_plus": null,
+    "share_disability": null,
+    "care_facility_in_catchment": null,
+    "school_or_hospital_in_catchment": null,
+    "posted_speed_mph": null,
+    "county": null,
+    "notes": ""
+   },
+   "m1_type": "bus_connected",
+   "calibration_status": "PROVISIONAL (v_ef at L0; B at L1 corridor-level; tau and L at L1, agency-wide)",
+   "date": null,
+   "analyst": null,
+   "next_review": null,
+   "review_trigger": null,
+   "v_cap_mph": {
+    "value": 20.0,
+    "unit": "mph",
+    "level": "L0",
+    "source": "Fastest realistic access mode of the node (bike 10 mph for S, car 20 mph for M/L): used only for the GAP cap s_cap = 2*v_cap*B; placeholder",
+    "date": null,
+    "analyst": null
+   },
+   "parking_capacity": {
+    "value": null,
+    "unit": "spaces",
+    "level": null,
+    "source": "to fill: official count by station (public records request, Fla. Stat. 119.07). Phase I total 1,972 spaces in 7 lots (FTA, 2019); unverified station figures (Wikipedia/Parkopedia) in UMTP_field_observations_v0.1",
+    "date": null,
+    "analyst": null
+   }
+  },
+  {
+   "node": "Lake Mary",
+   "lat": 28.758665,
+   "lon": -81.318301,
+   "coord_source": "P1",
+   "hub_size": {
+    "value": "L",
+    "level": "L0",
+    "source": "R1 distance proxy to downtown Orlando (tier default, not evidence)"
+   },
+   "context_class": {
+    "value": null,
+    "level": null,
+    "source": "to fill: TCRP 153 location type"
+   },
+   "v_ef_mph": {
+    "value": 20,
+    "unit": "mph",
+    "level": "L0",
+    "source": "Tier default for L (placeholder; replace with harmonic v_ef from mode shares and local speeds)",
+    "date": null,
+    "analyst": null,
+    "corridor_evidence": "Corridor-level reference, not used as the node value: FTA (2019) Before-and-After Study, SunRail Phase I, 2016 access from home by market: traditional (suburb-downtown, 50% of trips) 66% car (park, drop-off, pick-up), 17% walk, 17% bus; northern suburbs 61/23/15. Harmonic v_ef with car 20 mph and other modes 4 mph = 7.8-8.5 mph at suburban nodes (vs tier default 20). Variant Q estimates v_ef by node."
+   },
+   "tau_min": {
+    "value": 3.0,
+    "unit": "min",
+    "level": "L1",
+    "range": [
+     2.3,
+     3.8
+    ],
+    "source": "SunRail GTFS (public schedule feed): scheduled dwell 0.5 min + intercept 2.53 min of the run-time vs route-distance fit (90% bootstrap CI 1.83-3.28 min); intercept includes timetable slack, so the value is an upper-biased bound for the kinematic loss; same value for every node (system-wide fit)",
+    "date": "2026-10-18",
+    "analyst": "J. Mendoza / Claude"
+   },
+   "L_mi": {
+    "value": 16.8,
+    "unit": "mi",
+    "level": "L1",
+    "range": [
+     15.4,
+     17.0
+    ],
+    "source": "FTA National Transit Database, SunRail (NTD ID 40232) Annual Agency Profiles: average passenger trip length = PMT/UPT = 17.04 mi (2022: 14,803,269/868,700) and 16.79 mi (2023: 16,823,179/1,001,878); 15.37 mi in 2014 (12 stations). Central 16.8 mi; range 15.4-17.0 mi. System-wide value applied to every node; the per-node pattern is NOT evidenced (LODES 8 commute-market L by node is a lower bound, system mean 8.4 mi; scaled to 16.8 it is run as sensitivity variant P)",
+    "date": "2026-10-20",
+    "analyst": "J. Mendoza / Claude",
+    "scope": "agency-wide (NTD), same value for all nodes; node-level evidence (L2) would need origin-destination or station-to-station ridership data",
+    "sensitivity_variant_O": {
+     "value": 13.4,
+     "unit": "mi",
+     "level": "L1",
+     "source": "Ulak et al. (2022), TRIP 16, 100720, Table 1: estimated OD flows (IBB model on boardings/alightings, no survey), Jul 2015-Jun 2017, AM+midday+PM; mean trip length of trips boarding or alighting at the node, straight-line distances scaled to 32 route mi; system mean 12.5 mi (below NTD ~15.4 for the same years: unresolved). Transcription: claude/UMTP_ulak2022_table1_OD_transcription.csv",
+     "date": "2026-11-28",
+     "analyst": "J. Mendoza / Claude",
+     "use": "sensitivity only (variant O); never the reference"
+    }
+   },
+   "B_min_P50": {
+    "value": 10.0,
+    "unit": "min",
+    "level": "L1",
+    "source": "MetroPlan Orlando and Florida State University (2018, November), Transit-oriented development & SunRail riders: what's the connection? Two catchment areas, a 10-minute walk and a 10-minute drive; 75% of daily walkers and 68% of frequent drivers live within them (Phase 1 survey, possible sampling bias per the report). Corridor-level value applied to every node and every mode; replaces the v0.1 placeholders (car 10 / bike 15 min). Node-level P50 still to fill (L2).",
+    "date": "2026-11-28",
+    "analyst": "J. Mendoza / Claude",
+    "scope": "corridor-level (Phase 1 survey), same value for all nodes"
+   },
+   "B_min_P15": {
+    "value": null,
+    "unit": "min",
+    "level": null,
+    "source": "to fill: P15 of local access-time distribution (slow-user case)"
+   },
+   "slow_user_v_mph": {
+    "value": null,
+    "unit": "mph",
+    "level": null,
+    "source": "to fill: P15 local access speed (car: congested peak, or bus/paratransit)"
+   },
+   "access_modes": [
+    {
+     "mode": "walk",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "wheelchair_or_mobility_aid",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "bike",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "bus",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "car_drive",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "car_dropoff",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    }
+   ],
+   "population_modifiers": {
+    "share_65_plus": null,
+    "share_disability": null,
+    "care_facility_in_catchment": null,
+    "school_or_hospital_in_catchment": null,
+    "posted_speed_mph": null,
+    "county": null,
+    "notes": ""
+   },
+   "m1_type": "bus_connected",
+   "calibration_status": "PROVISIONAL (v_ef at L0; B at L1 corridor-level; tau and L at L1, agency-wide)",
+   "date": null,
+   "analyst": null,
+   "next_review": null,
+   "review_trigger": null,
+   "v_cap_mph": {
+    "value": 20.0,
+    "unit": "mph",
+    "level": "L0",
+    "source": "Fastest realistic access mode of the node (bike 10 mph for S, car 20 mph for M/L): used only for the GAP cap s_cap = 2*v_cap*B; placeholder",
+    "date": null,
+    "analyst": null
+   },
+   "parking_capacity": {
+    "value": null,
+    "unit": "spaces",
+    "level": null,
+    "source": "to fill: official count by station (public records request, Fla. Stat. 119.07). Phase I total 1,972 spaces in 7 lots (FTA, 2019); unverified station figures (Wikipedia/Parkopedia) in UMTP_field_observations_v0.1",
+    "date": null,
+    "analyst": null
+   }
+  },
+  {
+   "node": "Longwood",
+   "lat": 28.701299,
+   "lon": -81.345378,
+   "coord_source": "P1",
+   "hub_size": {
+    "value": "M",
+    "level": "L0",
+    "source": "R1 distance proxy to downtown Orlando (tier default, not evidence)"
+   },
+   "context_class": {
+    "value": null,
+    "level": null,
+    "source": "to fill: TCRP 153 location type"
+   },
+   "v_ef_mph": {
+    "value": 15,
+    "unit": "mph",
+    "level": "L0",
+    "source": "Tier default for M (placeholder; replace with harmonic v_ef from mode shares and local speeds)",
+    "date": null,
+    "analyst": null,
+    "corridor_evidence": "Corridor-level reference, not used as the node value: FTA (2019) Before-and-After Study, SunRail Phase I, 2016 access from home by market: traditional (suburb-downtown, 50% of trips) 66% car (park, drop-off, pick-up), 17% walk, 17% bus; northern suburbs 61/23/15. Harmonic v_ef with car 20 mph and other modes 4 mph = 7.8-8.5 mph at suburban nodes (vs tier default 20). Variant Q estimates v_ef by node."
+   },
+   "tau_min": {
+    "value": 3.0,
+    "unit": "min",
+    "level": "L1",
+    "range": [
+     2.3,
+     3.8
+    ],
+    "source": "SunRail GTFS (public schedule feed): scheduled dwell 0.5 min + intercept 2.53 min of the run-time vs route-distance fit (90% bootstrap CI 1.83-3.28 min); intercept includes timetable slack, so the value is an upper-biased bound for the kinematic loss; same value for every node (system-wide fit)",
+    "date": "2026-10-18",
+    "analyst": "J. Mendoza / Claude"
+   },
+   "L_mi": {
+    "value": 16.8,
+    "unit": "mi",
+    "level": "L1",
+    "range": [
+     15.4,
+     17.0
+    ],
+    "source": "FTA National Transit Database, SunRail (NTD ID 40232) Annual Agency Profiles: average passenger trip length = PMT/UPT = 17.04 mi (2022: 14,803,269/868,700) and 16.79 mi (2023: 16,823,179/1,001,878); 15.37 mi in 2014 (12 stations). Central 16.8 mi; range 15.4-17.0 mi. System-wide value applied to every node; the per-node pattern is NOT evidenced (LODES 8 commute-market L by node is a lower bound, system mean 8.4 mi; scaled to 16.8 it is run as sensitivity variant P)",
+    "date": "2026-10-20",
+    "analyst": "J. Mendoza / Claude",
+    "scope": "agency-wide (NTD), same value for all nodes; node-level evidence (L2) would need origin-destination or station-to-station ridership data",
+    "sensitivity_variant_O": {
+     "value": 10.8,
+     "unit": "mi",
+     "level": "L1",
+     "source": "Ulak et al. (2022), TRIP 16, 100720, Table 1: estimated OD flows (IBB model on boardings/alightings, no survey), Jul 2015-Jun 2017, AM+midday+PM; mean trip length of trips boarding or alighting at the node, straight-line distances scaled to 32 route mi; system mean 12.5 mi (below NTD ~15.4 for the same years: unresolved). Transcription: claude/UMTP_ulak2022_table1_OD_transcription.csv",
+     "date": "2026-11-28",
+     "analyst": "J. Mendoza / Claude",
+     "use": "sensitivity only (variant O); never the reference"
+    }
+   },
+   "B_min_P50": {
+    "value": 10.0,
+    "unit": "min",
+    "level": "L1",
+    "source": "MetroPlan Orlando and Florida State University (2018, November), Transit-oriented development & SunRail riders: what's the connection? Two catchment areas, a 10-minute walk and a 10-minute drive; 75% of daily walkers and 68% of frequent drivers live within them (Phase 1 survey, possible sampling bias per the report). Corridor-level value applied to every node and every mode; replaces the v0.1 placeholders (car 10 / bike 15 min). Node-level P50 still to fill (L2).",
+    "date": "2026-11-28",
+    "analyst": "J. Mendoza / Claude",
+    "scope": "corridor-level (Phase 1 survey), same value for all nodes"
+   },
+   "B_min_P15": {
+    "value": null,
+    "unit": "min",
+    "level": null,
+    "source": "to fill: P15 of local access-time distribution (slow-user case)"
+   },
+   "slow_user_v_mph": {
+    "value": null,
+    "unit": "mph",
+    "level": null,
+    "source": "to fill: P15 local access speed (car: congested peak, or bus/paratransit)"
+   },
+   "access_modes": [
+    {
+     "mode": "walk",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "wheelchair_or_mobility_aid",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "bike",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "bus",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "car_drive",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "car_dropoff",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    }
+   ],
+   "population_modifiers": {
+    "share_65_plus": null,
+    "share_disability": null,
+    "care_facility_in_catchment": null,
+    "school_or_hospital_in_catchment": null,
+    "posted_speed_mph": null,
+    "county": null,
+    "notes": ""
+   },
+   "m1_type": "bus_connected",
+   "calibration_status": "PROVISIONAL (v_ef at L0; B at L1 corridor-level; tau and L at L1, agency-wide)",
+   "date": null,
+   "analyst": null,
+   "next_review": null,
+   "review_trigger": null,
+   "v_cap_mph": {
+    "value": 20.0,
+    "unit": "mph",
+    "level": "L0",
+    "source": "Fastest realistic access mode of the node (bike 10 mph for S, car 20 mph for M/L): used only for the GAP cap s_cap = 2*v_cap*B; placeholder",
+    "date": null,
+    "analyst": null
+   },
+   "parking_capacity": {
+    "value": null,
+    "unit": "spaces",
+    "level": null,
+    "source": "to fill: official count by station (public records request, Fla. Stat. 119.07). Phase I total 1,972 spaces in 7 lots (FTA, 2019); unverified station figures (Wikipedia/Parkopedia) in UMTP_field_observations_v0.1",
+    "date": null,
+    "analyst": null
+   }
+  },
+  {
+   "node": "Altamonte Springs",
+   "lat": 28.663827,
+   "lon": -81.356613,
+   "coord_source": "P1",
+   "hub_size": {
+    "value": "S",
+    "level": "L0",
+    "source": "R1 distance proxy to downtown Orlando (tier default, not evidence)"
+   },
+   "context_class": {
+    "value": null,
+    "level": null,
+    "source": "to fill: TCRP 153 location type"
+   },
+   "v_ef_mph": {
+    "value": 4,
+    "unit": "mph",
+    "level": "L0",
+    "source": "Tier default for S (placeholder; replace with harmonic v_ef from mode shares and local speeds)",
+    "date": null,
+    "analyst": null,
+    "corridor_evidence": "Corridor-level reference, not used as the node value: FTA (2019) Before-and-After Study, SunRail Phase I, 2016 access from home by market: traditional (suburb-downtown, 50% of trips) 66% car (park, drop-off, pick-up), 17% walk, 17% bus; northern suburbs 61/23/15. Harmonic v_ef with car 20 mph and other modes 4 mph = 7.8-8.5 mph at suburban nodes (vs tier default 20). Variant Q estimates v_ef by node."
+   },
+   "tau_min": {
+    "value": 3.0,
+    "unit": "min",
+    "level": "L1",
+    "range": [
+     2.3,
+     3.8
+    ],
+    "source": "SunRail GTFS (public schedule feed): scheduled dwell 0.5 min + intercept 2.53 min of the run-time vs route-distance fit (90% bootstrap CI 1.83-3.28 min); intercept includes timetable slack, so the value is an upper-biased bound for the kinematic loss; same value for every node (system-wide fit)",
+    "date": "2026-10-18",
+    "analyst": "J. Mendoza / Claude"
+   },
+   "L_mi": {
+    "value": 16.8,
+    "unit": "mi",
+    "level": "L1",
+    "range": [
+     15.4,
+     17.0
+    ],
+    "source": "FTA National Transit Database, SunRail (NTD ID 40232) Annual Agency Profiles: average passenger trip length = PMT/UPT = 17.04 mi (2022: 14,803,269/868,700) and 16.79 mi (2023: 16,823,179/1,001,878); 15.37 mi in 2014 (12 stations). Central 16.8 mi; range 15.4-17.0 mi. System-wide value applied to every node; the per-node pattern is NOT evidenced (LODES 8 commute-market L by node is a lower bound, system mean 8.4 mi; scaled to 16.8 it is run as sensitivity variant P)",
+    "date": "2026-10-20",
+    "analyst": "J. Mendoza / Claude",
+    "scope": "agency-wide (NTD), same value for all nodes; node-level evidence (L2) would need origin-destination or station-to-station ridership data",
+    "sensitivity_variant_O": {
+     "value": 10.0,
+     "unit": "mi",
+     "level": "L1",
+     "source": "Ulak et al. (2022), TRIP 16, 100720, Table 1: estimated OD flows (IBB model on boardings/alightings, no survey), Jul 2015-Jun 2017, AM+midday+PM; mean trip length of trips boarding or alighting at the node, straight-line distances scaled to 32 route mi; system mean 12.5 mi (below NTD ~15.4 for the same years: unresolved). Transcription: claude/UMTP_ulak2022_table1_OD_transcription.csv",
+     "date": "2026-11-28",
+     "analyst": "J. Mendoza / Claude",
+     "use": "sensitivity only (variant O); never the reference"
+    }
+   },
+   "B_min_P50": {
+    "value": 10.0,
+    "unit": "min",
+    "level": "L1",
+    "source": "MetroPlan Orlando and Florida State University (2018, November), Transit-oriented development & SunRail riders: what's the connection? Two catchment areas, a 10-minute walk and a 10-minute drive; 75% of daily walkers and 68% of frequent drivers live within them (Phase 1 survey, possible sampling bias per the report). Corridor-level value applied to every node and every mode; replaces the v0.1 placeholders (car 10 / bike 15 min). Node-level P50 still to fill (L2).",
+    "date": "2026-11-28",
+    "analyst": "J. Mendoza / Claude",
+    "scope": "corridor-level (Phase 1 survey), same value for all nodes"
+   },
+   "B_min_P15": {
+    "value": null,
+    "unit": "min",
+    "level": null,
+    "source": "to fill: P15 of local access-time distribution (slow-user case)"
+   },
+   "slow_user_v_mph": {
+    "value": 1.5,
+    "unit": "mph",
+    "level": "L0",
+    "source": "Anchor only: older-adult walking 2.2 ft/s (FHWA, via protocol section 4); P15 of local speeds to replace it",
+    "date": null,
+    "analyst": null
+   },
+   "access_modes": [
+    {
+     "mode": "walk",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "wheelchair_or_mobility_aid",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "bike",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "bus",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "car_drive",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "car_dropoff",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    }
+   ],
+   "population_modifiers": {
+    "share_65_plus": null,
+    "share_disability": null,
+    "care_facility_in_catchment": null,
+    "school_or_hospital_in_catchment": null,
+    "posted_speed_mph": null,
+    "county": null,
+    "notes": ""
+   },
+   "m1_type": "bus_connected",
+   "calibration_status": "PROVISIONAL (v_ef at L0; B at L1 corridor-level; tau and L at L1, agency-wide)",
+   "date": null,
+   "analyst": null,
+   "next_review": null,
+   "review_trigger": null,
+   "v_cap_mph": {
+    "value": 10.0,
+    "unit": "mph",
+    "level": "L0",
+    "source": "Fastest realistic access mode of the node (bike 10 mph for S, car 20 mph for M/L): used only for the GAP cap s_cap = 2*v_cap*B; placeholder",
+    "date": null,
+    "analyst": null
+   },
+   "parking_capacity": {
+    "value": null,
+    "unit": "spaces",
+    "level": null,
+    "source": "to fill: official count by station (public records request, Fla. Stat. 119.07). Phase I total 1,972 spaces in 7 lots (FTA, 2019); unverified station figures (Wikipedia/Parkopedia) in UMTP_field_observations_v0.1",
+    "date": null,
+    "analyst": null
+   }
+  },
+  {
+   "node": "Maitland",
+   "lat": 28.634943,
+   "lon": -81.362163,
+   "coord_source": "P1",
+   "hub_size": {
+    "value": "S",
+    "level": "L0",
+    "source": "R1 distance proxy to downtown Orlando (tier default, not evidence)"
+   },
+   "context_class": {
+    "value": null,
+    "level": null,
+    "source": "to fill: TCRP 153 location type"
+   },
+   "v_ef_mph": {
+    "value": 4,
+    "unit": "mph",
+    "level": "L0",
+    "source": "Tier default for S (placeholder; replace with harmonic v_ef from mode shares and local speeds)",
+    "date": null,
+    "analyst": null,
+    "corridor_evidence": "Corridor-level reference, not used as the node value: FTA (2019) Before-and-After Study, SunRail Phase I, 2016 access from home by market: traditional (suburb-downtown, 50% of trips) 66% car (park, drop-off, pick-up), 17% walk, 17% bus; northern suburbs 61/23/15. Harmonic v_ef with car 20 mph and other modes 4 mph = 7.8-8.5 mph at suburban nodes (vs tier default 20). Variant Q estimates v_ef by node."
+   },
+   "tau_min": {
+    "value": 3.0,
+    "unit": "min",
+    "level": "L1",
+    "range": [
+     2.3,
+     3.8
+    ],
+    "source": "SunRail GTFS (public schedule feed): scheduled dwell 0.5 min + intercept 2.53 min of the run-time vs route-distance fit (90% bootstrap CI 1.83-3.28 min); intercept includes timetable slack, so the value is an upper-biased bound for the kinematic loss; same value for every node (system-wide fit)",
+    "date": "2026-10-18",
+    "analyst": "J. Mendoza / Claude"
+   },
+   "L_mi": {
+    "value": 16.8,
+    "unit": "mi",
+    "level": "L1",
+    "range": [
+     15.4,
+     17.0
+    ],
+    "source": "FTA National Transit Database, SunRail (NTD ID 40232) Annual Agency Profiles: average passenger trip length = PMT/UPT = 17.04 mi (2022: 14,803,269/868,700) and 16.79 mi (2023: 16,823,179/1,001,878); 15.37 mi in 2014 (12 stations). Central 16.8 mi; range 15.4-17.0 mi. System-wide value applied to every node; the per-node pattern is NOT evidenced (LODES 8 commute-market L by node is a lower bound, system mean 8.4 mi; scaled to 16.8 it is run as sensitivity variant P)",
+    "date": "2026-10-20",
+    "analyst": "J. Mendoza / Claude",
+    "scope": "agency-wide (NTD), same value for all nodes; node-level evidence (L2) would need origin-destination or station-to-station ridership data",
+    "sensitivity_variant_O": {
+     "value": 7.4,
+     "unit": "mi",
+     "level": "L1",
+     "source": "Ulak et al. (2022), TRIP 16, 100720, Table 1: estimated OD flows (IBB model on boardings/alightings, no survey), Jul 2015-Jun 2017, AM+midday+PM; mean trip length of trips boarding or alighting at the node, straight-line distances scaled to 32 route mi; system mean 12.5 mi (below NTD ~15.4 for the same years: unresolved). Transcription: claude/UMTP_ulak2022_table1_OD_transcription.csv",
+     "date": "2026-11-28",
+     "analyst": "J. Mendoza / Claude",
+     "use": "sensitivity only (variant O); never the reference"
+    }
+   },
+   "B_min_P50": {
+    "value": 10.0,
+    "unit": "min",
+    "level": "L1",
+    "source": "MetroPlan Orlando and Florida State University (2018, November), Transit-oriented development & SunRail riders: what's the connection? Two catchment areas, a 10-minute walk and a 10-minute drive; 75% of daily walkers and 68% of frequent drivers live within them (Phase 1 survey, possible sampling bias per the report). Corridor-level value applied to every node and every mode; replaces the v0.1 placeholders (car 10 / bike 15 min). Node-level P50 still to fill (L2).",
+    "date": "2026-11-28",
+    "analyst": "J. Mendoza / Claude",
+    "scope": "corridor-level (Phase 1 survey), same value for all nodes"
+   },
+   "B_min_P15": {
+    "value": null,
+    "unit": "min",
+    "level": null,
+    "source": "to fill: P15 of local access-time distribution (slow-user case)"
+   },
+   "slow_user_v_mph": {
+    "value": 1.5,
+    "unit": "mph",
+    "level": "L0",
+    "source": "Anchor only: older-adult walking 2.2 ft/s (FHWA, via protocol section 4); P15 of local speeds to replace it",
+    "date": null,
+    "analyst": null
+   },
+   "access_modes": [
+    {
+     "mode": "walk",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "wheelchair_or_mobility_aid",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "bike",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "bus",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "car_drive",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "car_dropoff",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    }
+   ],
+   "population_modifiers": {
+    "share_65_plus": null,
+    "share_disability": null,
+    "care_facility_in_catchment": null,
+    "school_or_hospital_in_catchment": null,
+    "posted_speed_mph": null,
+    "county": null,
+    "notes": ""
+   },
+   "m1_type": "bus_connected",
+   "calibration_status": "PROVISIONAL (v_ef at L0; B at L1 corridor-level; tau and L at L1, agency-wide)",
+   "date": null,
+   "analyst": null,
+   "next_review": null,
+   "review_trigger": null,
+   "v_cap_mph": {
+    "value": 10.0,
+    "unit": "mph",
+    "level": "L0",
+    "source": "Fastest realistic access mode of the node (bike 10 mph for S, car 20 mph for M/L): used only for the GAP cap s_cap = 2*v_cap*B; placeholder",
+    "date": null,
+    "analyst": null
+   },
+   "parking_capacity": {
+    "value": null,
+    "unit": "spaces",
+    "level": null,
+    "source": "to fill: official count by station (public records request, Fla. Stat. 119.07). Phase I total 1,972 spaces in 7 lots (FTA, 2019); unverified station figures (Wikipedia/Parkopedia) in UMTP_field_observations_v0.1",
+    "date": null,
+    "analyst": null
+   }
+  },
+  {
+   "node": "Winter Park",
+   "lat": 28.597456,
+   "lon": -81.351667,
+   "coord_source": "P1",
+   "hub_size": {
+    "value": "S",
+    "level": "L0",
+    "source": "R1 distance proxy to downtown Orlando (tier default, not evidence)"
+   },
+   "context_class": {
+    "value": null,
+    "level": null,
+    "source": "to fill: TCRP 153 location type"
+   },
+   "v_ef_mph": {
+    "value": 4,
+    "unit": "mph",
+    "level": "L0",
+    "source": "Tier default for S (placeholder; replace with harmonic v_ef from mode shares and local speeds)",
+    "date": null,
+    "analyst": null,
+    "corridor_evidence": "Corridor-level reference, not used as the node value: FTA (2019) Before-and-After Study, SunRail Phase I, 2016 access from home by market: traditional (suburb-downtown, 50% of trips) 66% car (park, drop-off, pick-up), 17% walk, 17% bus; northern suburbs 61/23/15. Harmonic v_ef with car 20 mph and other modes 4 mph = 7.8-8.5 mph at suburban nodes (vs tier default 20). Variant Q estimates v_ef by node."
+   },
+   "tau_min": {
+    "value": 3.0,
+    "unit": "min",
+    "level": "L1",
+    "range": [
+     2.3,
+     3.8
+    ],
+    "source": "SunRail GTFS (public schedule feed): scheduled dwell 0.5 min + intercept 2.53 min of the run-time vs route-distance fit (90% bootstrap CI 1.83-3.28 min); intercept includes timetable slack, so the value is an upper-biased bound for the kinematic loss; same value for every node (system-wide fit)",
+    "date": "2026-10-18",
+    "analyst": "J. Mendoza / Claude"
+   },
+   "L_mi": {
+    "value": 16.8,
+    "unit": "mi",
+    "level": "L1",
+    "range": [
+     15.4,
+     17.0
+    ],
+    "source": "FTA National Transit Database, SunRail (NTD ID 40232) Annual Agency Profiles: average passenger trip length = PMT/UPT = 17.04 mi (2022: 14,803,269/868,700) and 16.79 mi (2023: 16,823,179/1,001,878); 15.37 mi in 2014 (12 stations). Central 16.8 mi; range 15.4-17.0 mi. System-wide value applied to every node; the per-node pattern is NOT evidenced (LODES 8 commute-market L by node is a lower bound, system mean 8.4 mi; scaled to 16.8 it is run as sensitivity variant P)",
+    "date": "2026-10-20",
+    "analyst": "J. Mendoza / Claude",
+    "scope": "agency-wide (NTD), same value for all nodes; node-level evidence (L2) would need origin-destination or station-to-station ridership data",
+    "sensitivity_variant_O": {
+     "value": 9.8,
+     "unit": "mi",
+     "level": "L1",
+     "source": "Ulak et al. (2022), TRIP 16, 100720, Table 1: estimated OD flows (IBB model on boardings/alightings, no survey), Jul 2015-Jun 2017, AM+midday+PM; mean trip length of trips boarding or alighting at the node, straight-line distances scaled to 32 route mi; system mean 12.5 mi (below NTD ~15.4 for the same years: unresolved). Transcription: claude/UMTP_ulak2022_table1_OD_transcription.csv",
+     "date": "2026-11-28",
+     "analyst": "J. Mendoza / Claude",
+     "use": "sensitivity only (variant O); never the reference"
+    }
+   },
+   "B_min_P50": {
+    "value": 10.0,
+    "unit": "min",
+    "level": "L1",
+    "source": "MetroPlan Orlando and Florida State University (2018, November), Transit-oriented development & SunRail riders: what's the connection? Two catchment areas, a 10-minute walk and a 10-minute drive; 75% of daily walkers and 68% of frequent drivers live within them (Phase 1 survey, possible sampling bias per the report). Corridor-level value applied to every node and every mode; replaces the v0.1 placeholders (car 10 / bike 15 min). Node-level P50 still to fill (L2).",
+    "date": "2026-11-28",
+    "analyst": "J. Mendoza / Claude",
+    "scope": "corridor-level (Phase 1 survey), same value for all nodes"
+   },
+   "B_min_P15": {
+    "value": null,
+    "unit": "min",
+    "level": null,
+    "source": "to fill: P15 of local access-time distribution (slow-user case)"
+   },
+   "slow_user_v_mph": {
+    "value": 1.5,
+    "unit": "mph",
+    "level": "L0",
+    "source": "Anchor only: older-adult walking 2.2 ft/s (FHWA, via protocol section 4); P15 of local speeds to replace it",
+    "date": null,
+    "analyst": null
+   },
+   "access_modes": [
+    {
+     "mode": "walk",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "wheelchair_or_mobility_aid",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "bike",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "bus",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "car_drive",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "car_dropoff",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    }
+   ],
+   "population_modifiers": {
+    "share_65_plus": null,
+    "share_disability": null,
+    "care_facility_in_catchment": null,
+    "school_or_hospital_in_catchment": null,
+    "posted_speed_mph": null,
+    "county": null,
+    "notes": ""
+   },
+   "m1_type": "rail_to_rail_interchange",
+   "calibration_status": "PROVISIONAL (v_ef at L0; B at L1 corridor-level; tau and L at L1, agency-wide)",
+   "date": null,
+   "analyst": null,
+   "next_review": null,
+   "review_trigger": null,
+   "v_cap_mph": {
+    "value": 10.0,
+    "unit": "mph",
+    "level": "L0",
+    "source": "Fastest realistic access mode of the node (bike 10 mph for S, car 20 mph for M/L): used only for the GAP cap s_cap = 2*v_cap*B; placeholder",
+    "date": null,
+    "analyst": null
+   },
+   "parking_capacity": {
+    "value": 0,
+    "unit": "spaces",
+    "level": "L1",
+    "source": "FTA (2019): the five 'destination' stations of Phase I have no park-and-ride or kiss-and-ride facilities",
+    "date": "2026-11-28",
+    "analyst": "J. Mendoza / Claude"
+   }
+  },
+  {
+   "node": "AdventHealth",
+   "lat": 28.573272,
+   "lon": -81.371393,
+   "coord_source": "P1",
+   "hub_size": {
+    "value": "S",
+    "level": "L0",
+    "source": "R1 distance proxy to downtown Orlando (tier default, not evidence)"
+   },
+   "context_class": {
+    "value": null,
+    "level": null,
+    "source": "to fill: TCRP 153 location type"
+   },
+   "v_ef_mph": {
+    "value": 4,
+    "unit": "mph",
+    "level": "L0",
+    "source": "Tier default for S (placeholder; replace with harmonic v_ef from mode shares and local speeds)",
+    "date": null,
+    "analyst": null,
+    "corridor_evidence": "Corridor-level reference, not used as the node value: FTA (2019) Before-and-After Study, SunRail Phase I, 2016 access from home by market: traditional (suburb-downtown, 50% of trips) 66% car (park, drop-off, pick-up), 17% walk, 17% bus; northern suburbs 61/23/15. Harmonic v_ef with car 20 mph and other modes 4 mph = 7.8-8.5 mph at suburban nodes (vs tier default 20). Variant Q estimates v_ef by node."
+   },
+   "tau_min": {
+    "value": 3.0,
+    "unit": "min",
+    "level": "L1",
+    "range": [
+     2.3,
+     3.8
+    ],
+    "source": "SunRail GTFS (public schedule feed): scheduled dwell 0.5 min + intercept 2.53 min of the run-time vs route-distance fit (90% bootstrap CI 1.83-3.28 min); intercept includes timetable slack, so the value is an upper-biased bound for the kinematic loss; same value for every node (system-wide fit)",
+    "date": "2026-10-18",
+    "analyst": "J. Mendoza / Claude"
+   },
+   "L_mi": {
+    "value": 16.8,
+    "unit": "mi",
+    "level": "L1",
+    "range": [
+     15.4,
+     17.0
+    ],
+    "source": "FTA National Transit Database, SunRail (NTD ID 40232) Annual Agency Profiles: average passenger trip length = PMT/UPT = 17.04 mi (2022: 14,803,269/868,700) and 16.79 mi (2023: 16,823,179/1,001,878); 15.37 mi in 2014 (12 stations). Central 16.8 mi; range 15.4-17.0 mi. System-wide value applied to every node; the per-node pattern is NOT evidenced (LODES 8 commute-market L by node is a lower bound, system mean 8.4 mi; scaled to 16.8 it is run as sensitivity variant P)",
+    "date": "2026-10-20",
+    "analyst": "J. Mendoza / Claude",
+    "scope": "agency-wide (NTD), same value for all nodes; node-level evidence (L2) would need origin-destination or station-to-station ridership data",
+    "sensitivity_variant_O": {
+     "value": 9.5,
+     "unit": "mi",
+     "level": "L1",
+     "source": "Ulak et al. (2022), TRIP 16, 100720, Table 1: estimated OD flows (IBB model on boardings/alightings, no survey), Jul 2015-Jun 2017, AM+midday+PM; mean trip length of trips boarding or alighting at the node, straight-line distances scaled to 32 route mi; system mean 12.5 mi (below NTD ~15.4 for the same years: unresolved). Transcription: claude/UMTP_ulak2022_table1_OD_transcription.csv",
+     "date": "2026-11-28",
+     "analyst": "J. Mendoza / Claude",
+     "use": "sensitivity only (variant O); never the reference"
+    }
+   },
+   "B_min_P50": {
+    "value": 10.0,
+    "unit": "min",
+    "level": "L1",
+    "source": "MetroPlan Orlando and Florida State University (2018, November), Transit-oriented development & SunRail riders: what's the connection? Two catchment areas, a 10-minute walk and a 10-minute drive; 75% of daily walkers and 68% of frequent drivers live within them (Phase 1 survey, possible sampling bias per the report). Corridor-level value applied to every node and every mode; replaces the v0.1 placeholders (car 10 / bike 15 min). Node-level P50 still to fill (L2).",
+    "date": "2026-11-28",
+    "analyst": "J. Mendoza / Claude",
+    "scope": "corridor-level (Phase 1 survey), same value for all nodes"
+   },
+   "B_min_P15": {
+    "value": null,
+    "unit": "min",
+    "level": null,
+    "source": "to fill: P15 of local access-time distribution (slow-user case)"
+   },
+   "slow_user_v_mph": {
+    "value": 1.5,
+    "unit": "mph",
+    "level": "L0",
+    "source": "Anchor only: older-adult walking 2.2 ft/s (FHWA, via protocol section 4); P15 of local speeds to replace it",
+    "date": null,
+    "analyst": null
+   },
+   "access_modes": [
+    {
+     "mode": "walk",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "wheelchair_or_mobility_aid",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "bike",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "bus",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "car_drive",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "car_dropoff",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    }
+   ],
+   "population_modifiers": {
+    "share_65_plus": null,
+    "share_disability": null,
+    "care_facility_in_catchment": null,
+    "school_or_hospital_in_catchment": null,
+    "posted_speed_mph": null,
+    "county": null,
+    "notes": ""
+   },
+   "m1_type": "bus_connected",
+   "calibration_status": "PROVISIONAL (v_ef at L0; B at L1 corridor-level; tau and L at L1, agency-wide)",
+   "date": null,
+   "analyst": null,
+   "next_review": null,
+   "review_trigger": null,
+   "v_cap_mph": {
+    "value": 10.0,
+    "unit": "mph",
+    "level": "L0",
+    "source": "Fastest realistic access mode of the node (bike 10 mph for S, car 20 mph for M/L): used only for the GAP cap s_cap = 2*v_cap*B; placeholder",
+    "date": null,
+    "analyst": null
+   },
+   "parking_capacity": {
+    "value": 0,
+    "unit": "spaces",
+    "level": "L1",
+    "source": "FTA (2019): the five 'destination' stations of Phase I have no park-and-ride or kiss-and-ride facilities",
+    "date": "2026-11-28",
+    "analyst": "J. Mendoza / Claude"
+   }
+  },
+  {
+   "node": "LYNX Central",
+   "lat": 28.548551,
+   "lon": -81.380865,
+   "coord_source": "P1",
+   "hub_size": {
+    "value": "S",
+    "level": "L0",
+    "source": "R1 distance proxy to downtown Orlando (tier default, not evidence)"
+   },
+   "context_class": {
+    "value": null,
+    "level": null,
+    "source": "to fill: TCRP 153 location type"
+   },
+   "v_ef_mph": {
+    "value": 4,
+    "unit": "mph",
+    "level": "L0",
+    "source": "Tier default for S (placeholder; replace with harmonic v_ef from mode shares and local speeds)",
+    "date": null,
+    "analyst": null,
+    "corridor_evidence": "Corridor-level reference, not used as the node value: FTA (2019) Before-and-After Study, SunRail Phase I, 2016 access from home by market: traditional (suburb-downtown, 50% of trips) 66% car (park, drop-off, pick-up), 17% walk, 17% bus; northern suburbs 61/23/15. Harmonic v_ef with car 20 mph and other modes 4 mph = 7.8-8.5 mph at suburban nodes (vs tier default 20). Variant Q estimates v_ef by node."
+   },
+   "tau_min": {
+    "value": 3.0,
+    "unit": "min",
+    "level": "L1",
+    "range": [
+     2.3,
+     3.8
+    ],
+    "source": "SunRail GTFS (public schedule feed): scheduled dwell 0.5 min + intercept 2.53 min of the run-time vs route-distance fit (90% bootstrap CI 1.83-3.28 min); intercept includes timetable slack, so the value is an upper-biased bound for the kinematic loss; same value for every node (system-wide fit)",
+    "date": "2026-10-18",
+    "analyst": "J. Mendoza / Claude"
+   },
+   "L_mi": {
+    "value": 16.8,
+    "unit": "mi",
+    "level": "L1",
+    "range": [
+     15.4,
+     17.0
+    ],
+    "source": "FTA National Transit Database, SunRail (NTD ID 40232) Annual Agency Profiles: average passenger trip length = PMT/UPT = 17.04 mi (2022: 14,803,269/868,700) and 16.79 mi (2023: 16,823,179/1,001,878); 15.37 mi in 2014 (12 stations). Central 16.8 mi; range 15.4-17.0 mi. System-wide value applied to every node; the per-node pattern is NOT evidenced (LODES 8 commute-market L by node is a lower bound, system mean 8.4 mi; scaled to 16.8 it is run as sensitivity variant P)",
+    "date": "2026-10-20",
+    "analyst": "J. Mendoza / Claude",
+    "scope": "agency-wide (NTD), same value for all nodes; node-level evidence (L2) would need origin-destination or station-to-station ridership data",
+    "sensitivity_variant_O": {
+     "value": 8.4,
+     "unit": "mi",
+     "level": "L1",
+     "source": "Ulak et al. (2022), TRIP 16, 100720, Table 1: estimated OD flows (IBB model on boardings/alightings, no survey), Jul 2015-Jun 2017, AM+midday+PM; mean trip length of trips boarding or alighting at the node, straight-line distances scaled to 32 route mi; system mean 12.5 mi (below NTD ~15.4 for the same years: unresolved). Transcription: claude/UMTP_ulak2022_table1_OD_transcription.csv",
+     "date": "2026-11-28",
+     "analyst": "J. Mendoza / Claude",
+     "use": "sensitivity only (variant O); never the reference"
+    }
+   },
+   "B_min_P50": {
+    "value": 10.0,
+    "unit": "min",
+    "level": "L1",
+    "source": "MetroPlan Orlando and Florida State University (2018, November), Transit-oriented development & SunRail riders: what's the connection? Two catchment areas, a 10-minute walk and a 10-minute drive; 75% of daily walkers and 68% of frequent drivers live within them (Phase 1 survey, possible sampling bias per the report). Corridor-level value applied to every node and every mode; replaces the v0.1 placeholders (car 10 / bike 15 min). Node-level P50 still to fill (L2).",
+    "date": "2026-11-28",
+    "analyst": "J. Mendoza / Claude",
+    "scope": "corridor-level (Phase 1 survey), same value for all nodes"
+   },
+   "B_min_P15": {
+    "value": null,
+    "unit": "min",
+    "level": null,
+    "source": "to fill: P15 of local access-time distribution (slow-user case)"
+   },
+   "slow_user_v_mph": {
+    "value": 1.5,
+    "unit": "mph",
+    "level": "L0",
+    "source": "Anchor only: older-adult walking 2.2 ft/s (FHWA, via protocol section 4); P15 of local speeds to replace it",
+    "date": null,
+    "analyst": null
+   },
+   "access_modes": [
+    {
+     "mode": "walk",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "wheelchair_or_mobility_aid",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "bike",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "bus",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "car_drive",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "car_dropoff",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    }
+   ],
+   "population_modifiers": {
+    "share_65_plus": null,
+    "share_disability": null,
+    "care_facility_in_catchment": null,
+    "school_or_hospital_in_catchment": null,
+    "posted_speed_mph": null,
+    "county": null,
+    "notes": ""
+   },
+   "m1_type": "bus_connected",
+   "calibration_status": "PROVISIONAL (v_ef at L0; B at L1 corridor-level; tau and L at L1, agency-wide)",
+   "date": null,
+   "analyst": null,
+   "next_review": null,
+   "review_trigger": null,
+   "v_cap_mph": {
+    "value": 10.0,
+    "unit": "mph",
+    "level": "L0",
+    "source": "Fastest realistic access mode of the node (bike 10 mph for S, car 20 mph for M/L): used only for the GAP cap s_cap = 2*v_cap*B; placeholder",
+    "date": null,
+    "analyst": null
+   },
+   "parking_capacity": {
+    "value": 0,
+    "unit": "spaces",
+    "level": "L1",
+    "source": "FTA (2019): the five 'destination' stations of Phase I have no park-and-ride or kiss-and-ride facilities",
+    "date": "2026-11-28",
+    "analyst": "J. Mendoza / Claude"
+   }
+  },
+  {
+   "node": "Church Street",
+   "lat": 28.538901,
+   "lon": -81.38077,
+   "coord_source": "P1",
+   "hub_size": {
+    "value": "S",
+    "level": "L0",
+    "source": "R1 distance proxy to downtown Orlando (tier default, not evidence)"
+   },
+   "context_class": {
+    "value": null,
+    "level": null,
+    "source": "to fill: TCRP 153 location type"
+   },
+   "v_ef_mph": {
+    "value": 4,
+    "unit": "mph",
+    "level": "L0",
+    "source": "Tier default for S (placeholder; replace with harmonic v_ef from mode shares and local speeds)",
+    "date": null,
+    "analyst": null,
+    "corridor_evidence": "Corridor-level reference, not used as the node value: FTA (2019) Before-and-After Study, SunRail Phase I, 2016 access from home by market: traditional (suburb-downtown, 50% of trips) 66% car (park, drop-off, pick-up), 17% walk, 17% bus; northern suburbs 61/23/15. Harmonic v_ef with car 20 mph and other modes 4 mph = 7.8-8.5 mph at suburban nodes (vs tier default 20). Variant Q estimates v_ef by node."
+   },
+   "tau_min": {
+    "value": 3.0,
+    "unit": "min",
+    "level": "L1",
+    "range": [
+     2.3,
+     3.8
+    ],
+    "source": "SunRail GTFS (public schedule feed): scheduled dwell 0.5 min + intercept 2.53 min of the run-time vs route-distance fit (90% bootstrap CI 1.83-3.28 min); intercept includes timetable slack, so the value is an upper-biased bound for the kinematic loss; same value for every node (system-wide fit)",
+    "date": "2026-10-18",
+    "analyst": "J. Mendoza / Claude"
+   },
+   "L_mi": {
+    "value": 16.8,
+    "unit": "mi",
+    "level": "L1",
+    "range": [
+     15.4,
+     17.0
+    ],
+    "source": "FTA National Transit Database, SunRail (NTD ID 40232) Annual Agency Profiles: average passenger trip length = PMT/UPT = 17.04 mi (2022: 14,803,269/868,700) and 16.79 mi (2023: 16,823,179/1,001,878); 15.37 mi in 2014 (12 stations). Central 16.8 mi; range 15.4-17.0 mi. System-wide value applied to every node; the per-node pattern is NOT evidenced (LODES 8 commute-market L by node is a lower bound, system mean 8.4 mi; scaled to 16.8 it is run as sensitivity variant P)",
+    "date": "2026-10-20",
+    "analyst": "J. Mendoza / Claude",
+    "scope": "agency-wide (NTD), same value for all nodes; node-level evidence (L2) would need origin-destination or station-to-station ridership data",
+    "sensitivity_variant_O": {
+     "value": 10.4,
+     "unit": "mi",
+     "level": "L1",
+     "source": "Ulak et al. (2022), TRIP 16, 100720, Table 1: estimated OD flows (IBB model on boardings/alightings, no survey), Jul 2015-Jun 2017, AM+midday+PM; mean trip length of trips boarding or alighting at the node, straight-line distances scaled to 32 route mi; system mean 12.5 mi (below NTD ~15.4 for the same years: unresolved). Transcription: claude/UMTP_ulak2022_table1_OD_transcription.csv",
+     "date": "2026-11-28",
+     "analyst": "J. Mendoza / Claude",
+     "use": "sensitivity only (variant O); never the reference"
+    }
+   },
+   "B_min_P50": {
+    "value": 10.0,
+    "unit": "min",
+    "level": "L1",
+    "source": "MetroPlan Orlando and Florida State University (2018, November), Transit-oriented development & SunRail riders: what's the connection? Two catchment areas, a 10-minute walk and a 10-minute drive; 75% of daily walkers and 68% of frequent drivers live within them (Phase 1 survey, possible sampling bias per the report). Corridor-level value applied to every node and every mode; replaces the v0.1 placeholders (car 10 / bike 15 min). Node-level P50 still to fill (L2).",
+    "date": "2026-11-28",
+    "analyst": "J. Mendoza / Claude",
+    "scope": "corridor-level (Phase 1 survey), same value for all nodes"
+   },
+   "B_min_P15": {
+    "value": null,
+    "unit": "min",
+    "level": null,
+    "source": "to fill: P15 of local access-time distribution (slow-user case)"
+   },
+   "slow_user_v_mph": {
+    "value": 1.5,
+    "unit": "mph",
+    "level": "L0",
+    "source": "Anchor only: older-adult walking 2.2 ft/s (FHWA, via protocol section 4); P15 of local speeds to replace it",
+    "date": null,
+    "analyst": null
+   },
+   "access_modes": [
+    {
+     "mode": "walk",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "wheelchair_or_mobility_aid",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "bike",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "bus",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "car_drive",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "car_dropoff",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    }
+   ],
+   "population_modifiers": {
+    "share_65_plus": null,
+    "share_disability": null,
+    "care_facility_in_catchment": null,
+    "school_or_hospital_in_catchment": null,
+    "posted_speed_mph": null,
+    "county": null,
+    "notes": ""
+   },
+   "m1_type": "bus_connected",
+   "calibration_status": "PROVISIONAL (v_ef at L0; B at L1 corridor-level; tau and L at L1, agency-wide)",
+   "date": null,
+   "analyst": null,
+   "next_review": null,
+   "review_trigger": null,
+   "v_cap_mph": {
+    "value": 10.0,
+    "unit": "mph",
+    "level": "L0",
+    "source": "Fastest realistic access mode of the node (bike 10 mph for S, car 20 mph for M/L): used only for the GAP cap s_cap = 2*v_cap*B; placeholder",
+    "date": null,
+    "analyst": null
+   },
+   "parking_capacity": {
+    "value": 0,
+    "unit": "spaces",
+    "level": "L1",
+    "source": "FTA (2019): the five 'destination' stations of Phase I have no park-and-ride or kiss-and-ride facilities",
+    "date": "2026-11-28",
+    "analyst": "J. Mendoza / Claude"
+   }
+  },
+  {
+   "node": "Orlando Health",
+   "lat": 28.526087,
+   "lon": -81.381982,
+   "coord_source": "P1",
+   "hub_size": {
+    "value": "S",
+    "level": "L0",
+    "source": "R1 distance proxy to downtown Orlando (tier default, not evidence)"
+   },
+   "context_class": {
+    "value": null,
+    "level": null,
+    "source": "to fill: TCRP 153 location type"
+   },
+   "v_ef_mph": {
+    "value": 4,
+    "unit": "mph",
+    "level": "L0",
+    "source": "Tier default for S (placeholder; replace with harmonic v_ef from mode shares and local speeds)",
+    "date": null,
+    "analyst": null,
+    "corridor_evidence": "Corridor-level reference, not used as the node value: FTA (2019) Before-and-After Study, SunRail Phase I, 2016 access from home by market: traditional (suburb-downtown, 50% of trips) 66% car (park, drop-off, pick-up), 17% walk, 17% bus; northern suburbs 61/23/15. Harmonic v_ef with car 20 mph and other modes 4 mph = 7.8-8.5 mph at suburban nodes (vs tier default 20). Variant Q estimates v_ef by node."
+   },
+   "tau_min": {
+    "value": 3.0,
+    "unit": "min",
+    "level": "L1",
+    "range": [
+     2.3,
+     3.8
+    ],
+    "source": "SunRail GTFS (public schedule feed): scheduled dwell 0.5 min + intercept 2.53 min of the run-time vs route-distance fit (90% bootstrap CI 1.83-3.28 min); intercept includes timetable slack, so the value is an upper-biased bound for the kinematic loss; same value for every node (system-wide fit)",
+    "date": "2026-10-18",
+    "analyst": "J. Mendoza / Claude"
+   },
+   "L_mi": {
+    "value": 16.8,
+    "unit": "mi",
+    "level": "L1",
+    "range": [
+     15.4,
+     17.0
+    ],
+    "source": "FTA National Transit Database, SunRail (NTD ID 40232) Annual Agency Profiles: average passenger trip length = PMT/UPT = 17.04 mi (2022: 14,803,269/868,700) and 16.79 mi (2023: 16,823,179/1,001,878); 15.37 mi in 2014 (12 stations). Central 16.8 mi; range 15.4-17.0 mi. System-wide value applied to every node; the per-node pattern is NOT evidenced (LODES 8 commute-market L by node is a lower bound, system mean 8.4 mi; scaled to 16.8 it is run as sensitivity variant P)",
+    "date": "2026-10-20",
+    "analyst": "J. Mendoza / Claude",
+    "scope": "agency-wide (NTD), same value for all nodes; node-level evidence (L2) would need origin-destination or station-to-station ridership data",
+    "sensitivity_variant_O": {
+     "value": 11.8,
+     "unit": "mi",
+     "level": "L1",
+     "source": "Ulak et al. (2022), TRIP 16, 100720, Table 1: estimated OD flows (IBB model on boardings/alightings, no survey), Jul 2015-Jun 2017, AM+midday+PM; mean trip length of trips boarding or alighting at the node, straight-line distances scaled to 32 route mi; system mean 12.5 mi (below NTD ~15.4 for the same years: unresolved). Transcription: claude/UMTP_ulak2022_table1_OD_transcription.csv",
+     "date": "2026-11-28",
+     "analyst": "J. Mendoza / Claude",
+     "use": "sensitivity only (variant O); never the reference"
+    }
+   },
+   "B_min_P50": {
+    "value": 10.0,
+    "unit": "min",
+    "level": "L1",
+    "source": "MetroPlan Orlando and Florida State University (2018, November), Transit-oriented development & SunRail riders: what's the connection? Two catchment areas, a 10-minute walk and a 10-minute drive; 75% of daily walkers and 68% of frequent drivers live within them (Phase 1 survey, possible sampling bias per the report). Corridor-level value applied to every node and every mode; replaces the v0.1 placeholders (car 10 / bike 15 min). Node-level P50 still to fill (L2).",
+    "date": "2026-11-28",
+    "analyst": "J. Mendoza / Claude",
+    "scope": "corridor-level (Phase 1 survey), same value for all nodes"
+   },
+   "B_min_P15": {
+    "value": null,
+    "unit": "min",
+    "level": null,
+    "source": "to fill: P15 of local access-time distribution (slow-user case)"
+   },
+   "slow_user_v_mph": {
+    "value": 1.5,
+    "unit": "mph",
+    "level": "L0",
+    "source": "Anchor only: older-adult walking 2.2 ft/s (FHWA, via protocol section 4); P15 of local speeds to replace it",
+    "date": null,
+    "analyst": null
+   },
+   "access_modes": [
+    {
+     "mode": "walk",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "wheelchair_or_mobility_aid",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "bike",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "bus",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "car_drive",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "car_dropoff",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    }
+   ],
+   "population_modifiers": {
+    "share_65_plus": null,
+    "share_disability": null,
+    "care_facility_in_catchment": null,
+    "school_or_hospital_in_catchment": null,
+    "posted_speed_mph": null,
+    "county": null,
+    "notes": ""
+   },
+   "m1_type": "rail_to_rail_interchange",
+   "calibration_status": "PROVISIONAL (v_ef at L0; B at L1 corridor-level; tau and L at L1, agency-wide)",
+   "date": null,
+   "analyst": null,
+   "next_review": null,
+   "review_trigger": null,
+   "v_cap_mph": {
+    "value": 10.0,
+    "unit": "mph",
+    "level": "L0",
+    "source": "Fastest realistic access mode of the node (bike 10 mph for S, car 20 mph for M/L): used only for the GAP cap s_cap = 2*v_cap*B; placeholder",
+    "date": null,
+    "analyst": null
+   },
+   "parking_capacity": {
+    "value": 0,
+    "unit": "spaces",
+    "level": "L1",
+    "source": "FTA (2019): the five 'destination' stations of Phase I have no park-and-ride or kiss-and-ride facilities",
+    "date": "2026-11-28",
+    "analyst": "J. Mendoza / Claude"
+   }
+  },
+  {
+   "node": "Sand Lake Road",
+   "lat": 28.453154,
+   "lon": -81.366985,
+   "coord_source": "P1",
+   "hub_size": {
+    "value": "S",
+    "level": "L0",
+    "source": "R1 distance proxy to downtown Orlando (tier default, not evidence)"
+   },
+   "context_class": {
+    "value": null,
+    "level": null,
+    "source": "to fill: TCRP 153 location type"
+   },
+   "v_ef_mph": {
+    "value": 4,
+    "unit": "mph",
+    "level": "L0",
+    "source": "Tier default for S (placeholder; replace with harmonic v_ef from mode shares and local speeds)",
+    "date": null,
+    "analyst": null,
+    "corridor_evidence": "Corridor-level reference, not used as the node value: FTA (2019) Before-and-After Study, SunRail Phase I, 2016 access from home by market: traditional (suburb-downtown, 50% of trips) 66% car (park, drop-off, pick-up), 17% walk, 17% bus; northern suburbs 61/23/15. Harmonic v_ef with car 20 mph and other modes 4 mph = 7.8-8.5 mph at suburban nodes (vs tier default 20). Variant Q estimates v_ef by node."
+   },
+   "tau_min": {
+    "value": 3.0,
+    "unit": "min",
+    "level": "L1",
+    "range": [
+     2.3,
+     3.8
+    ],
+    "source": "SunRail GTFS (public schedule feed): scheduled dwell 0.5 min + intercept 2.53 min of the run-time vs route-distance fit (90% bootstrap CI 1.83-3.28 min); intercept includes timetable slack, so the value is an upper-biased bound for the kinematic loss; same value for every node (system-wide fit)",
+    "date": "2026-10-18",
+    "analyst": "J. Mendoza / Claude"
+   },
+   "L_mi": {
+    "value": 16.8,
+    "unit": "mi",
+    "level": "L1",
+    "range": [
+     15.4,
+     17.0
+    ],
+    "source": "FTA National Transit Database, SunRail (NTD ID 40232) Annual Agency Profiles: average passenger trip length = PMT/UPT = 17.04 mi (2022: 14,803,269/868,700) and 16.79 mi (2023: 16,823,179/1,001,878); 15.37 mi in 2014 (12 stations). Central 16.8 mi; range 15.4-17.0 mi. System-wide value applied to every node; the per-node pattern is NOT evidenced (LODES 8 commute-market L by node is a lower bound, system mean 8.4 mi; scaled to 16.8 it is run as sensitivity variant P)",
+    "date": "2026-10-20",
+    "analyst": "J. Mendoza / Claude",
+    "scope": "agency-wide (NTD), same value for all nodes; node-level evidence (L2) would need origin-destination or station-to-station ridership data",
+    "sensitivity_variant_O": {
+     "value": 16.6,
+     "unit": "mi",
+     "level": "L1",
+     "source": "Ulak et al. (2022), TRIP 16, 100720, Table 1: estimated OD flows (IBB model on boardings/alightings, no survey), Jul 2015-Jun 2017, AM+midday+PM; mean trip length of trips boarding or alighting at the node, straight-line distances scaled to 32 route mi; system mean 12.5 mi (below NTD ~15.4 for the same years: unresolved). Transcription: claude/UMTP_ulak2022_table1_OD_transcription.csv",
+     "date": "2026-11-28",
+     "analyst": "J. Mendoza / Claude",
+     "use": "sensitivity only (variant O); never the reference"
+    }
+   },
+   "B_min_P50": {
+    "value": 10.0,
+    "unit": "min",
+    "level": "L1",
+    "source": "MetroPlan Orlando and Florida State University (2018, November), Transit-oriented development & SunRail riders: what's the connection? Two catchment areas, a 10-minute walk and a 10-minute drive; 75% of daily walkers and 68% of frequent drivers live within them (Phase 1 survey, possible sampling bias per the report). Corridor-level value applied to every node and every mode; replaces the v0.1 placeholders (car 10 / bike 15 min). Node-level P50 still to fill (L2).",
+    "date": "2026-11-28",
+    "analyst": "J. Mendoza / Claude",
+    "scope": "corridor-level (Phase 1 survey), same value for all nodes"
+   },
+   "B_min_P15": {
+    "value": null,
+    "unit": "min",
+    "level": null,
+    "source": "to fill: P15 of local access-time distribution (slow-user case)"
+   },
+   "slow_user_v_mph": {
+    "value": 1.5,
+    "unit": "mph",
+    "level": "L0",
+    "source": "Anchor only: older-adult walking 2.2 ft/s (FHWA, via protocol section 4); P15 of local speeds to replace it",
+    "date": null,
+    "analyst": null
+   },
+   "access_modes": [
+    {
+     "mode": "walk",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "wheelchair_or_mobility_aid",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "bike",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "bus",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "car_drive",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "car_dropoff",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    }
+   ],
+   "population_modifiers": {
+    "share_65_plus": null,
+    "share_disability": null,
+    "care_facility_in_catchment": null,
+    "school_or_hospital_in_catchment": null,
+    "posted_speed_mph": null,
+    "county": null,
+    "notes": ""
+   },
+   "m1_type": "bus_connected",
+   "calibration_status": "PROVISIONAL (v_ef at L0; B at L1 corridor-level; tau and L at L1, agency-wide)",
+   "date": null,
+   "analyst": null,
+   "next_review": null,
+   "review_trigger": null,
+   "v_cap_mph": {
+    "value": 10.0,
+    "unit": "mph",
+    "level": "L0",
+    "source": "Fastest realistic access mode of the node (bike 10 mph for S, car 20 mph for M/L): used only for the GAP cap s_cap = 2*v_cap*B; placeholder",
+    "date": null,
+    "analyst": null
+   },
+   "parking_capacity": {
+    "value": null,
+    "unit": "spaces",
+    "level": null,
+    "source": "to fill: official count by station (public records request, Fla. Stat. 119.07). Phase I total 1,972 spaces in 7 lots (FTA, 2019); unverified station figures (Wikipedia/Parkopedia) in UMTP_field_observations_v0.1",
+    "date": null,
+    "analyst": null
+   }
+  },
+  {
+   "node": "Meadow Woods",
+   "lat": 28.386511,
+   "lon": -81.374059,
+   "coord_source": "P1",
+   "hub_size": {
+    "value": "M",
+    "level": "L0",
+    "source": "R1 distance proxy to downtown Orlando (tier default, not evidence)"
+   },
+   "context_class": {
+    "value": null,
+    "level": null,
+    "source": "to fill: TCRP 153 location type"
+   },
+   "v_ef_mph": {
+    "value": 15,
+    "unit": "mph",
+    "level": "L0",
+    "source": "Tier default for M (placeholder; replace with harmonic v_ef from mode shares and local speeds)",
+    "date": null,
+    "analyst": null,
+    "corridor_evidence": "Corridor-level reference, not used as the node value: FTA (2019) Before-and-After Study, SunRail Phase I, 2016 access from home by market: traditional (suburb-downtown, 50% of trips) 66% car (park, drop-off, pick-up), 17% walk, 17% bus; northern suburbs 61/23/15. Harmonic v_ef with car 20 mph and other modes 4 mph = 7.8-8.5 mph at suburban nodes (vs tier default 20). Variant Q estimates v_ef by node."
+   },
+   "tau_min": {
+    "value": 3.0,
+    "unit": "min",
+    "level": "L1",
+    "range": [
+     2.3,
+     3.8
+    ],
+    "source": "SunRail GTFS (public schedule feed): scheduled dwell 0.5 min + intercept 2.53 min of the run-time vs route-distance fit (90% bootstrap CI 1.83-3.28 min); intercept includes timetable slack, so the value is an upper-biased bound for the kinematic loss; same value for every node (system-wide fit)",
+    "date": "2026-10-18",
+    "analyst": "J. Mendoza / Claude"
+   },
+   "L_mi": {
+    "value": 16.8,
+    "unit": "mi",
+    "level": "L1",
+    "range": [
+     15.4,
+     17.0
+    ],
+    "source": "FTA National Transit Database, SunRail (NTD ID 40232) Annual Agency Profiles: average passenger trip length = PMT/UPT = 17.04 mi (2022: 14,803,269/868,700) and 16.79 mi (2023: 16,823,179/1,001,878); 15.37 mi in 2014 (12 stations). Central 16.8 mi; range 15.4-17.0 mi. System-wide value applied to every node; the per-node pattern is NOT evidenced (LODES 8 commute-market L by node is a lower bound, system mean 8.4 mi; scaled to 16.8 it is run as sensitivity variant P)",
+    "date": "2026-10-20",
+    "analyst": "J. Mendoza / Claude",
+    "scope": "agency-wide (NTD), same value for all nodes; node-level evidence (L2) would need origin-destination or station-to-station ridership data"
+   },
+   "B_min_P50": {
+    "value": 10.0,
+    "unit": "min",
+    "level": "L1",
+    "source": "MetroPlan Orlando and Florida State University (2018, November), Transit-oriented development & SunRail riders: what's the connection? Two catchment areas, a 10-minute walk and a 10-minute drive; 75% of daily walkers and 68% of frequent drivers live within them (Phase 1 survey, possible sampling bias per the report). Corridor-level value applied to every node and every mode; replaces the v0.1 placeholders (car 10 / bike 15 min). Node-level P50 still to fill (L2).",
+    "date": "2026-11-28",
+    "analyst": "J. Mendoza / Claude",
+    "scope": "corridor-level (Phase 1 survey), same value for all nodes"
+   },
+   "B_min_P15": {
+    "value": null,
+    "unit": "min",
+    "level": null,
+    "source": "to fill: P15 of local access-time distribution (slow-user case)"
+   },
+   "slow_user_v_mph": {
+    "value": null,
+    "unit": "mph",
+    "level": null,
+    "source": "to fill: P15 local access speed (car: congested peak, or bus/paratransit)"
+   },
+   "access_modes": [
+    {
+     "mode": "walk",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "wheelchair_or_mobility_aid",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "bike",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "bus",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "car_drive",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "car_dropoff",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    }
+   ],
+   "population_modifiers": {
+    "share_65_plus": null,
+    "share_disability": null,
+    "care_facility_in_catchment": null,
+    "school_or_hospital_in_catchment": null,
+    "posted_speed_mph": null,
+    "county": null,
+    "notes": ""
+   },
+   "m1_type": "bus_connected",
+   "calibration_status": "PROVISIONAL (v_ef at L0; B at L1 corridor-level; tau and L at L1, agency-wide)",
+   "date": null,
+   "analyst": null,
+   "next_review": null,
+   "review_trigger": null,
+   "v_cap_mph": {
+    "value": 20.0,
+    "unit": "mph",
+    "level": "L0",
+    "source": "Fastest realistic access mode of the node (bike 10 mph for S, car 20 mph for M/L): used only for the GAP cap s_cap = 2*v_cap*B; placeholder",
+    "date": null,
+    "analyst": null
+   },
+   "parking_capacity": {
+    "value": null,
+    "unit": "spaces",
+    "level": null,
+    "source": "to fill: official count by station",
+    "date": null,
+    "analyst": null
+   }
+  },
+  {
+   "node": "Tupperware",
+   "lat": 28.343098,
+   "lon": -81.390023,
+   "coord_source": "P1",
+   "hub_size": {
+    "value": "M",
+    "level": "L0",
+    "source": "R1 distance proxy to downtown Orlando (tier default, not evidence)"
+   },
+   "context_class": {
+    "value": null,
+    "level": null,
+    "source": "to fill: TCRP 153 location type"
+   },
+   "v_ef_mph": {
+    "value": 15,
+    "unit": "mph",
+    "level": "L0",
+    "source": "Tier default for M (placeholder; replace with harmonic v_ef from mode shares and local speeds)",
+    "date": null,
+    "analyst": null,
+    "corridor_evidence": "Corridor-level reference, not used as the node value: FTA (2019) Before-and-After Study, SunRail Phase I, 2016 access from home by market: traditional (suburb-downtown, 50% of trips) 66% car (park, drop-off, pick-up), 17% walk, 17% bus; northern suburbs 61/23/15. Harmonic v_ef with car 20 mph and other modes 4 mph = 7.8-8.5 mph at suburban nodes (vs tier default 20). Variant Q estimates v_ef by node."
+   },
+   "tau_min": {
+    "value": 3.0,
+    "unit": "min",
+    "level": "L1",
+    "range": [
+     2.3,
+     3.8
+    ],
+    "source": "SunRail GTFS (public schedule feed): scheduled dwell 0.5 min + intercept 2.53 min of the run-time vs route-distance fit (90% bootstrap CI 1.83-3.28 min); intercept includes timetable slack, so the value is an upper-biased bound for the kinematic loss; same value for every node (system-wide fit)",
+    "date": "2026-10-18",
+    "analyst": "J. Mendoza / Claude"
+   },
+   "L_mi": {
+    "value": 16.8,
+    "unit": "mi",
+    "level": "L1",
+    "range": [
+     15.4,
+     17.0
+    ],
+    "source": "FTA National Transit Database, SunRail (NTD ID 40232) Annual Agency Profiles: average passenger trip length = PMT/UPT = 17.04 mi (2022: 14,803,269/868,700) and 16.79 mi (2023: 16,823,179/1,001,878); 15.37 mi in 2014 (12 stations). Central 16.8 mi; range 15.4-17.0 mi. System-wide value applied to every node; the per-node pattern is NOT evidenced (LODES 8 commute-market L by node is a lower bound, system mean 8.4 mi; scaled to 16.8 it is run as sensitivity variant P)",
+    "date": "2026-10-20",
+    "analyst": "J. Mendoza / Claude",
+    "scope": "agency-wide (NTD), same value for all nodes; node-level evidence (L2) would need origin-destination or station-to-station ridership data"
+   },
+   "B_min_P50": {
+    "value": 10.0,
+    "unit": "min",
+    "level": "L1",
+    "source": "MetroPlan Orlando and Florida State University (2018, November), Transit-oriented development & SunRail riders: what's the connection? Two catchment areas, a 10-minute walk and a 10-minute drive; 75% of daily walkers and 68% of frequent drivers live within them (Phase 1 survey, possible sampling bias per the report). Corridor-level value applied to every node and every mode; replaces the v0.1 placeholders (car 10 / bike 15 min). Node-level P50 still to fill (L2).",
+    "date": "2026-11-28",
+    "analyst": "J. Mendoza / Claude",
+    "scope": "corridor-level (Phase 1 survey), same value for all nodes"
+   },
+   "B_min_P15": {
+    "value": null,
+    "unit": "min",
+    "level": null,
+    "source": "to fill: P15 of local access-time distribution (slow-user case)"
+   },
+   "slow_user_v_mph": {
+    "value": null,
+    "unit": "mph",
+    "level": null,
+    "source": "to fill: P15 local access speed (car: congested peak, or bus/paratransit)"
+   },
+   "access_modes": [
+    {
+     "mode": "walk",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "wheelchair_or_mobility_aid",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "bike",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "bus",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "car_drive",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "car_dropoff",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    }
+   ],
+   "population_modifiers": {
+    "share_65_plus": null,
+    "share_disability": null,
+    "care_facility_in_catchment": null,
+    "school_or_hospital_in_catchment": null,
+    "posted_speed_mph": null,
+    "county": null,
+    "notes": ""
+   },
+   "m1_type": "bus_connected",
+   "calibration_status": "PROVISIONAL (v_ef at L0; B at L1 corridor-level; tau and L at L1, agency-wide)",
+   "date": null,
+   "analyst": null,
+   "next_review": null,
+   "review_trigger": null,
+   "v_cap_mph": {
+    "value": 20.0,
+    "unit": "mph",
+    "level": "L0",
+    "source": "Fastest realistic access mode of the node (bike 10 mph for S, car 20 mph for M/L): used only for the GAP cap s_cap = 2*v_cap*B; placeholder",
+    "date": null,
+    "analyst": null
+   },
+   "parking_capacity": {
+    "value": 100,
+    "unit": "spaces",
+    "level": "L1",
+    "source": "JUA FDOT-Osceola (2015): opening-day minimum 100 spaces (contractual floor, not built capacity)",
+    "date": "2026-11-28",
+    "analyst": "J. Mendoza / Claude"
+   }
+  },
+  {
+   "node": "Kissimmee",
+   "lat": 28.293801,
+   "lon": -81.404142,
+   "coord_source": "P1",
+   "hub_size": {
+    "value": "L",
+    "level": "L0",
+    "source": "R1 distance proxy to downtown Orlando (tier default, not evidence)"
+   },
+   "context_class": {
+    "value": null,
+    "level": null,
+    "source": "to fill: TCRP 153 location type"
+   },
+   "v_ef_mph": {
+    "value": 20,
+    "unit": "mph",
+    "level": "L0",
+    "source": "Tier default for L (placeholder; replace with harmonic v_ef from mode shares and local speeds)",
+    "date": null,
+    "analyst": null,
+    "corridor_evidence": "Corridor-level reference, not used as the node value: FTA (2019) Before-and-After Study, SunRail Phase I, 2016 access from home by market: traditional (suburb-downtown, 50% of trips) 66% car (park, drop-off, pick-up), 17% walk, 17% bus; northern suburbs 61/23/15. Harmonic v_ef with car 20 mph and other modes 4 mph = 7.8-8.5 mph at suburban nodes (vs tier default 20). Variant Q estimates v_ef by node."
+   },
+   "tau_min": {
+    "value": 3.0,
+    "unit": "min",
+    "level": "L1",
+    "range": [
+     2.3,
+     3.8
+    ],
+    "source": "SunRail GTFS (public schedule feed): scheduled dwell 0.5 min + intercept 2.53 min of the run-time vs route-distance fit (90% bootstrap CI 1.83-3.28 min); intercept includes timetable slack, so the value is an upper-biased bound for the kinematic loss; same value for every node (system-wide fit)",
+    "date": "2026-10-18",
+    "analyst": "J. Mendoza / Claude"
+   },
+   "L_mi": {
+    "value": 16.8,
+    "unit": "mi",
+    "level": "L1",
+    "range": [
+     15.4,
+     17.0
+    ],
+    "source": "FTA National Transit Database, SunRail (NTD ID 40232) Annual Agency Profiles: average passenger trip length = PMT/UPT = 17.04 mi (2022: 14,803,269/868,700) and 16.79 mi (2023: 16,823,179/1,001,878); 15.37 mi in 2014 (12 stations). Central 16.8 mi; range 15.4-17.0 mi. System-wide value applied to every node; the per-node pattern is NOT evidenced (LODES 8 commute-market L by node is a lower bound, system mean 8.4 mi; scaled to 16.8 it is run as sensitivity variant P)",
+    "date": "2026-10-20",
+    "analyst": "J. Mendoza / Claude",
+    "scope": "agency-wide (NTD), same value for all nodes; node-level evidence (L2) would need origin-destination or station-to-station ridership data"
+   },
+   "B_min_P50": {
+    "value": 10.0,
+    "unit": "min",
+    "level": "L1",
+    "source": "MetroPlan Orlando and Florida State University (2018, November), Transit-oriented development & SunRail riders: what's the connection? Two catchment areas, a 10-minute walk and a 10-minute drive; 75% of daily walkers and 68% of frequent drivers live within them (Phase 1 survey, possible sampling bias per the report). Corridor-level value applied to every node and every mode; replaces the v0.1 placeholders (car 10 / bike 15 min). Node-level P50 still to fill (L2).",
+    "date": "2026-11-28",
+    "analyst": "J. Mendoza / Claude",
+    "scope": "corridor-level (Phase 1 survey), same value for all nodes"
+   },
+   "B_min_P15": {
+    "value": null,
+    "unit": "min",
+    "level": null,
+    "source": "to fill: P15 of local access-time distribution (slow-user case)"
+   },
+   "slow_user_v_mph": {
+    "value": null,
+    "unit": "mph",
+    "level": null,
+    "source": "to fill: P15 local access speed (car: congested peak, or bus/paratransit)"
+   },
+   "access_modes": [
+    {
+     "mode": "walk",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "wheelchair_or_mobility_aid",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "bike",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "bus",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "car_drive",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "car_dropoff",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    }
+   ],
+   "population_modifiers": {
+    "share_65_plus": null,
+    "share_disability": null,
+    "care_facility_in_catchment": null,
+    "school_or_hospital_in_catchment": null,
+    "posted_speed_mph": null,
+    "county": null,
+    "notes": ""
+   },
+   "m1_type": "rail_to_rail_interchange",
+   "calibration_status": "PROVISIONAL (v_ef at L0; B at L1 corridor-level; tau and L at L1, agency-wide)",
+   "date": null,
+   "analyst": null,
+   "next_review": null,
+   "review_trigger": null,
+   "v_cap_mph": {
+    "value": 20.0,
+    "unit": "mph",
+    "level": "L0",
+    "source": "Fastest realistic access mode of the node (bike 10 mph for S, car 20 mph for M/L): used only for the GAP cap s_cap = 2*v_cap*B; placeholder",
+    "date": null,
+    "analyst": null
+   },
+   "parking_capacity": {
+    "value": 438,
+    "unit": "spaces",
+    "level": "L1",
+    "source": "SunRail On Track, Feb 2018: intermodal garage 398 spaces + 40 near Amtrak; JUA FDOT-Osceola (2015) minimum 345 for SunRail riders in the garage",
+    "date": "2026-11-28",
+    "analyst": "J. Mendoza / Claude"
+   }
+  },
+  {
+   "node": "Poinciana",
+   "lat": 28.258907,
+   "lon": -81.484367,
+   "coord_source": "P1",
+   "hub_size": {
+    "value": "L",
+    "level": "L0",
+    "source": "R1 distance proxy to downtown Orlando (tier default, not evidence)"
+   },
+   "context_class": {
+    "value": null,
+    "level": null,
+    "source": "to fill: TCRP 153 location type"
+   },
+   "v_ef_mph": {
+    "value": 20,
+    "unit": "mph",
+    "level": "L0",
+    "source": "Tier default for L (placeholder; replace with harmonic v_ef from mode shares and local speeds)",
+    "date": null,
+    "analyst": null,
+    "corridor_evidence": "Corridor-level reference, not used as the node value: FTA (2019) Before-and-After Study, SunRail Phase I, 2016 access from home by market: traditional (suburb-downtown, 50% of trips) 66% car (park, drop-off, pick-up), 17% walk, 17% bus; northern suburbs 61/23/15. Harmonic v_ef with car 20 mph and other modes 4 mph = 7.8-8.5 mph at suburban nodes (vs tier default 20). Variant Q estimates v_ef by node."
+   },
+   "tau_min": {
+    "value": 3.0,
+    "unit": "min",
+    "level": "L1",
+    "range": [
+     2.3,
+     3.8
+    ],
+    "source": "SunRail GTFS (public schedule feed): scheduled dwell 0.5 min + intercept 2.53 min of the run-time vs route-distance fit (90% bootstrap CI 1.83-3.28 min); intercept includes timetable slack, so the value is an upper-biased bound for the kinematic loss; same value for every node (system-wide fit)",
+    "date": "2026-10-18",
+    "analyst": "J. Mendoza / Claude"
+   },
+   "L_mi": {
+    "value": 16.8,
+    "unit": "mi",
+    "level": "L1",
+    "range": [
+     15.4,
+     17.0
+    ],
+    "source": "FTA National Transit Database, SunRail (NTD ID 40232) Annual Agency Profiles: average passenger trip length = PMT/UPT = 17.04 mi (2022: 14,803,269/868,700) and 16.79 mi (2023: 16,823,179/1,001,878); 15.37 mi in 2014 (12 stations). Central 16.8 mi; range 15.4-17.0 mi. System-wide value applied to every node; the per-node pattern is NOT evidenced (LODES 8 commute-market L by node is a lower bound, system mean 8.4 mi; scaled to 16.8 it is run as sensitivity variant P)",
+    "date": "2026-10-20",
+    "analyst": "J. Mendoza / Claude",
+    "scope": "agency-wide (NTD), same value for all nodes; node-level evidence (L2) would need origin-destination or station-to-station ridership data"
+   },
+   "B_min_P50": {
+    "value": 10.0,
+    "unit": "min",
+    "level": "L1",
+    "source": "MetroPlan Orlando and Florida State University (2018, November), Transit-oriented development & SunRail riders: what's the connection? Two catchment areas, a 10-minute walk and a 10-minute drive; 75% of daily walkers and 68% of frequent drivers live within them (Phase 1 survey, possible sampling bias per the report). Corridor-level value applied to every node and every mode; replaces the v0.1 placeholders (car 10 / bike 15 min). Node-level P50 still to fill (L2).",
+    "date": "2026-11-28",
+    "analyst": "J. Mendoza / Claude",
+    "scope": "corridor-level (Phase 1 survey), same value for all nodes"
+   },
+   "B_min_P15": {
+    "value": null,
+    "unit": "min",
+    "level": null,
+    "source": "to fill: P15 of local access-time distribution (slow-user case)"
+   },
+   "slow_user_v_mph": {
+    "value": null,
+    "unit": "mph",
+    "level": null,
+    "source": "to fill: P15 local access speed (car: congested peak, or bus/paratransit)"
+   },
+   "access_modes": [
+    {
+     "mode": "walk",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "wheelchair_or_mobility_aid",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "bike",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "bus",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "car_drive",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    },
+    {
+     "mode": "car_dropoff",
+     "share": null,
+     "v_mph": null,
+     "v_range_mph": [
+      null,
+      null
+     ],
+     "level": null,
+     "source": "to fill",
+     "method": null
+    }
+   ],
+   "population_modifiers": {
+    "share_65_plus": null,
+    "share_disability": null,
+    "care_facility_in_catchment": null,
+    "school_or_hospital_in_catchment": null,
+    "posted_speed_mph": null,
+    "county": null,
+    "notes": ""
+   },
+   "m1_type": "bus_connected",
+   "calibration_status": "PROVISIONAL (v_ef at L0; B at L1 corridor-level; tau and L at L1, agency-wide)",
+   "date": null,
+   "analyst": null,
+   "next_review": null,
+   "review_trigger": null,
+   "v_cap_mph": {
+    "value": 20.0,
+    "unit": "mph",
+    "level": "L0",
+    "source": "Fastest realistic access mode of the node (bike 10 mph for S, car 20 mph for M/L): used only for the GAP cap s_cap = 2*v_cap*B; placeholder",
+    "date": null,
+    "analyst": null
+   },
+   "parking_capacity": {
+    "value": 125,
+    "unit": "spaces",
+    "level": "L1",
+    "source": "JUA FDOT-Osceola (2015): opening-day minimum 125 spaces (contractual floor, not built capacity)",
+    "date": "2026-11-28",
+    "analyst": "J. Mendoza / Claude"
+   }
+  }
+ ],
+ "changes_from_v0_1": [
+  "B_min_P50 = 10 min at every node and mode, level L1 (MetroPlan Orlando and FSU, 2018); v0.1 had 15 min (bike) at S nodes, L0 (decision D13, 2026-11-28; article v1.3 section 4).",
+  "v_ef_mph: corridor_evidence note added (FTA, 2019 access mix); value and level unchanged (L0).",
+  "L_mi: sensitivity_variant_O added for the 12 Phase I nodes (Ulak et al., 2022, modelled OD, Jul 2015-Jun 2017); exploratory, not used in the reference.",
+  "parking_capacity added: official or contractual values where public; Phase I total 1,972 spaces in 7 lots (FTA, 2019).",
+  "calibration_status updated; v0.1 kept unchanged as the frozen input of results v1.0."
+ ]
+}

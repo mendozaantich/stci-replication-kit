@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "Si usa este kit o el artículo, cítelo así. / If you use this kit or the article, please cite it as below."
+title: "Índice de coherencia espaciamiento–tiempo (STCI): kit de réplica / Spacing–Time Coherence Index (STCI): replication kit"
+type: software
+authors:
+  - family-names: "Mendoza A."
+    given-names: "Jorge R."
+    email: "mendozaantich@outlook.com"
+    orcid: "https://orcid.org/0009-0002-7380-9532"
+version: "1.3"
+doi: "10.5281/zenodo.25361632"
+date-released: "2026-12-11"
+license: LicenseRef-PolyForm-Noncommercial-1.0.0-with-additional-permission
+keywords: [station spacing, commuter rail, data quality, pedigree matrix, traffic light, SunRail, GTFS]
+preferred-citation:
+  type: report
+  title: "Índice de coherencia espaciamiento–tiempo (STCI) v1.3 (borrador)"
+  authors:
+    - family-names: "Mendoza A."
+      given-names: "Jorge R."
+      email: "mendozaantich@outlook.com"
+      orcid: "https://orcid.org/0009-0002-7380-9532"
+  year: 2026
+  license: CC-BY-NC-4.0
+  doi: "10.5281/zenodo.25361632"

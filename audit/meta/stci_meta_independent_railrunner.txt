@@ -1,0 +1,5 @@
+15 ['Belen', 'Los Lunas', 'Isleta Pueblo', 'Bernalillo County', 'Downtown Albuquerque', 'Montaño', 'Los Ranchos/Journal Center', 'Sandia Pueblo', 'Downtown Bernalillo', 'Sandoval County/U.S. 550', 'Kewa', 'Santa Fe County/N.M. 599', 'Zia Road', 'South Capitol', 'Santa Fe Depot']
+straight sum 90.9 along sum 96.3
+n 422 intercept 4.73 slope 0.8 implied speed mph 75.0 median dwell 0.0 tau 4.73
+tiers ['L', 'L', 'S', 'S', 'S', 'S', 'S', 'S', 'L', 'L', 'L', 'S', 'S', 'S', 'S']
+base (35.8, {'below': 8, 'above': 2, 'in': 4}) along-track (35.6, {'below': 8, 'above': 2, 'in': 4}) egress k2 (45.1, {'below': 6, 'above': 4, 'in': 4}) L/2 (45.1, {'below': 6, 'above': 4, 'in': 4})

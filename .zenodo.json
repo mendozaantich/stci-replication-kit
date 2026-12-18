@@ -1,0 +1,31 @@
+{
+  "upload_type": "publication",
+  "publication_type": "workingpaper",
+  "title": "Spacing–Time Coherence on a Commuter Rail Corridor: Calibrating a Classical Model with Public Data (SunRail, Orlando, Florida) — STCI v1.3, article (ES/EN) and replication kit",
+  "creators": [
+    {
+      "name": "Mendoza A., Jorge R.",
+      "orcid": "0009-0002-7380-9532"
+    }
+  ],
+  "description": "<p>Audit instrument that turns the classical optimal station-spacing result (Vuchic &amp; Newell, 1968) into a per-segment traffic light with a credibility grade and a data-quality gate, organized in four stages (Configure, Diagnose, Calibrate, Audit). Applied with public data only (GTFS, National Transit Database) to SunRail, Orlando, Florida (16 segments; STCI 41.8, simulation range 33.4–51.3; data quality 0.56) and, as a transfer pilot, to the New Mexico Rail Runner Express (14 segments; STCI 35.8; data quality 0.50). Results are provisional: station access speed is the dominant input and is still at evidence level L0.</p><p>Contents: article in Spanish (67 pp.) and English (65 pp.), executive summaries, and the replication kit (PolyForm Noncommercial 1.0.0 with additional permission; one-step check verify_kit.py and installation guide INSTALL_en.md / INSTALL_es.md, Annex I) (scripts, input sheets, audit scripts, SHA-256 manifest). GTFS feeds are not redistributed; their URL, feed version and SHA-256 are listed in fuentes_gtfs_manifest.json.</p><p>Instrumento de auditoría que convierte el resultado clásico de espaciamiento óptimo entre estaciones en un semáforo por segmento con grado de credibilidad y compuerta de calidad del dato. Artículo en español e inglés y kit de réplica.</p><p>This research is self-directed, independently funded and conducted outside any employment function.</p>",
+  "license": "cc-by-nc-4.0",
+  "keywords": [
+    "station spacing",
+    "commuter rail",
+    "transit planning",
+    "data quality",
+    "pedigree matrix",
+    "traffic light",
+    "evidence levels",
+    "GTFS",
+    "National Transit Database",
+    "SunRail",
+    "Rail Runner",
+    "espaciamiento entre estaciones",
+    "tren de cercanías"
+  ],
+  "language": "spa",
+  "version": "1.3",
+  "notes": "Documents: CC BY-NC 4.0. Software (replication kit scripts and companion application): PolyForm Noncommercial License 1.0.0. Both carry an Additional Permission for free use by U.S. federal, state, tribal, territorial and local public bodies and U.S. academic institutions; contractors may use the work only within services to them and may not charge for the work itself. Any commercial version requires a prior written agreement with the author (contact: mendozaantich@outlook.com). See LICENSE in the kit. Draft for review; external review pending."
+}

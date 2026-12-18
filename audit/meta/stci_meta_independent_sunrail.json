@@ -1,0 +1,266 @@
+{
+ "base": [
+  41.8,
+  [
+   3,
+   11,
+   2
+  ],
+  [
+   3,
+   2,
+   3,
+   8
+  ]
+ ],
+ "tiers": {
+  "DeLand": "L",
+  "DeBary": "L",
+  "Sanford": "L",
+  "Lake Mary": "L",
+  "Longwood": "M",
+  "Altamonte Springs": "S",
+  "Maitland": "S",
+  "Winter Park": "S",
+  "AdventHealth": "S",
+  "LYNX Central": "S",
+  "Church Street": "S",
+  "Orlando Health": "S",
+  "Sand Lake Road": "S",
+  "Meadow Woods": "M",
+  "Tupperware": "M",
+  "Kissimmee": "L",
+  "Poinciana": "L"
+ },
+ "sum_straight": 57.54,
+ "egress_symmetric_k2": [
+  56.1,
+  [
+   8,
+   5,
+   3
+  ],
+  [
+   8,
+   1,
+   2,
+   5
+  ]
+ ],
+ "egress_walk3": [
+  58.9,
+  [
+   9,
+   2,
+   5
+  ],
+  [
+   9,
+   1,
+   0,
+   6
+  ]
+ ],
+ "route_factor": 1.06,
+ "along_track_scaled": [
+  45.0,
+  [
+   3,
+   11,
+   2
+  ],
+  [
+   3,
+   4,
+   3,
+   6
+  ]
+ ],
+ "Q_from_table8": [
+  57.3,
+  [
+   6,
+   7,
+   3
+  ],
+  [
+   6,
+   4,
+   1,
+   5
+  ]
+ ],
+ "Q_bus_aware": [
+  47.0,
+  [
+   4,
+   10,
+   2
+  ],
+  [
+   4,
+   3,
+   3,
+   6
+  ]
+ ],
+ "Q_bus_aware_speeds": {
+  "DeBary": 8.1,
+  "Sanford": 16.8,
+  "Lake Mary": 12.8,
+  "Longwood": 22.1,
+  "Altamonte Springs": 10.3,
+  "Maitland": 25.4,
+  "Sand Lake Road": 13.5,
+  "Meadow Woods": 9.6,
+  "Tupperware": 6.5,
+  "Kissimmee": 20.2,
+  "Poinciana": 6.4
+ },
+ "rows": [
+  [
+   "DeLand–DeBary",
+   11.34,
+   9.45,
+   1.2,
+   0.017,
+   0,
+   "in"
+  ],
+  [
+   "DeBary–Sanford",
+   3.29,
+   9.45,
+   0.35,
+   0.609,
+   3,
+   "below"
+  ],
+  [
+   "Sanford–Lake Mary",
+   3.98,
+   9.45,
+   0.42,
+   0.398,
+   3,
+   "below"
+  ],
+  [
+   "Lake Mary–Longwood",
+   4.29,
+   6.73,
+   0.64,
+   0.103,
+   2,
+   "below"
+  ],
+  [
+   "Longwood–Altamonte Springs",
+   2.68,
+   3.17,
+   0.84,
+   0.015,
+   0,
+   "in"
+  ],
+  [
+   "Altamonte Springs–Maitland",
+   2.02,
+   3.17,
+   0.64,
+   0.103,
+   2,
+   "below"
+  ],
+  [
+   "Maitland–Winter Park",
+   2.67,
+   3.17,
+   0.84,
+   0.015,
+   0,
+   "in"
+  ],
+  [
+   "Winter Park–AdventHealth",
+   2.06,
+   3.17,
+   0.65,
+   0.096,
+   1,
+   "below"
+  ],
+  [
+   "AdventHealth–LYNX Central",
+   1.8,
+   3.17,
+   0.57,
+   0.165,
+   3,
+   "below"
+  ],
+  [
+   "LYNX Central–Church Street",
+   0.67,
+   3.17,
+   0.21,
+   1.486,
+   3,
+   "below"
+  ],
+  [
+   "Church Street–Orlando Health",
+   0.89,
+   3.17,
+   0.28,
+   0.927,
+   3,
+   "below"
+  ],
+  [
+   "Orlando Health–Sand Lake Road",
+   5.12,
+   3.17,
+   1.61,
+   0.116,
+   2,
+   "above"
+  ],
+  [
+   "Sand Lake Road–Meadow Woods",
+   4.62,
+   3.17,
+   1.46,
+   0.072,
+   1,
+   "above"
+  ],
+  [
+   "Meadow Woods–Tupperware",
+   3.15,
+   6.73,
+   0.47,
+   0.302,
+   3,
+   "below"
+  ],
+  [
+   "Tupperware–Kissimmee",
+   3.51,
+   6.73,
+   0.52,
+   0.219,
+   3,
+   "below"
+  ],
+  [
+   "Kissimmee–Poinciana",
+   5.44,
+   9.45,
+   0.58,
+   0.156,
+   3,
+   "below"
+  ]
+ ]
+}

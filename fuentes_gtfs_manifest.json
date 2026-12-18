@@ -1,0 +1,27 @@
+{
+  "note": "GTFS feeds used by the STCI v1.3 replication kit. The ZIP files are NOT redistributed: neither agency publishes a redistribution licence for its feed (SunRail: 'as is' disclaimer only; Rio Metro: none found). Download from the URL; check SHA-256 to confirm it is the same feed version. Agencies replace feeds over time; use an archived copy (Wayback Machine) if the current file no longer matches.",
+  "feeds": [
+    {
+      "corridor": "SunRail (Central Florida Commuter Rail)",
+      "publisher": "Florida Department of Transportation / SunRail",
+      "url": "https://corporate.sunrail.com/gtfs/google_transit.zip",
+      "retrieved": "2026-10",
+      "feed_version": "PENDING",
+      "sha256": "PENDING (file not in the deposit folder; compute on the copy used for the calculations)",
+      "licence_status": "No licence published; 'as is' disclaimer only",
+      "used_in": "Article sections 4–7; Table 6"
+    },
+    {
+      "corridor": "New Mexico Rail Runner Express",
+      "publisher": "Rio Metro Regional Transit District",
+      "url": "https://mjcaction.com/MJC_GTFS_Public/nmrailrunner_google_transit.zip",
+      "listed_at": "https://www.riometro.org/261/GTFS-Data",
+      "retrieved": "2026-12-11",
+      "feed_version": "20261023",
+      "valid": "2026-08-17 to 2027-05-31",
+      "sha256": "f7c71b01d785ef1f7366e22d8e3256fdeda3c1b02502cae81dcae6a4bc22626a",
+      "licence_status": "No licence found",
+      "used_in": "Annex H; Tables 21–22; audit/stci_corridor2_railrunner.py"
+    }
+  ]
+}

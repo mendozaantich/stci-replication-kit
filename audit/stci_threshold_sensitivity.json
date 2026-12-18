@@ -1,0 +1,255 @@
+{
+ "grades_base": {
+  "Robusto": 3,
+  "Probable": 1,
+  "Condicional": 11,
+  "Frágil": 1
+ },
+ "one_at_a_time": [
+  {
+   "param": "r1",
+   "value": 90,
+   "Robusto": 3,
+   "Probable": 1,
+   "Condicional": 11,
+   "Frágil": 1,
+   "FA": 0.25
+  },
+  {
+   "param": "r1",
+   "value": 97.5,
+   "Robusto": 2,
+   "Probable": 2,
+   "Condicional": 11,
+   "Frágil": 1,
+   "FA": 0.25
+  },
+  {
+   "param": "p1",
+   "value": 85,
+   "Robusto": 3,
+   "Probable": 1,
+   "Condicional": 11,
+   "Frágil": 1,
+   "FA": 0.25
+  },
+  {
+   "param": "p1",
+   "value": 95,
+   "Robusto": 3,
+   "Probable": 0,
+   "Condicional": 12,
+   "Frágil": 1,
+   "FA": 0.188
+  },
+  {
+   "param": "f1",
+   "value": 75,
+   "Robusto": 3,
+   "Probable": 1,
+   "Condicional": 12,
+   "Frágil": 0,
+   "FA": 0.25
+  },
+  {
+   "param": "f1",
+   "value": 85,
+   "Robusto": 3,
+   "Probable": 1,
+   "Condicional": 9,
+   "Frágil": 3,
+   "FA": 0.25
+  },
+  {
+   "param": "r2",
+   "value": 17,
+   "Robusto": 3,
+   "Probable": 1,
+   "Condicional": 11,
+   "Frágil": 1,
+   "FA": 0.25
+  },
+  {
+   "param": "p2",
+   "value": 12,
+   "Robusto": 3,
+   "Probable": 2,
+   "Condicional": 10,
+   "Frágil": 1,
+   "FA": 0.312
+  },
+  {
+   "param": "p2",
+   "value": 14,
+   "Robusto": 3,
+   "Probable": 1,
+   "Condicional": 11,
+   "Frágil": 1,
+   "FA": 0.25
+  },
+  {
+   "param": "f2",
+   "value": 8,
+   "Robusto": 3,
+   "Probable": 1,
+   "Condicional": 11,
+   "Frágil": 1,
+   "FA": 0.25
+  },
+  {
+   "param": "f2",
+   "value": 10,
+   "Robusto": 3,
+   "Probable": 1,
+   "Condicional": 11,
+   "Frágil": 1,
+   "FA": 0.25
+  }
+ ],
+ "joint_range": {
+  "Robusto": [
+   2,
+   3
+  ],
+  "Probable": [
+   0,
+   3
+  ],
+  "Condicional": [
+   8,
+   13
+  ],
+  "Frágil": [
+   0,
+   3
+  ]
+ },
+ "FA_range": [
+  0.188,
+  0.312
+ ],
+ "n_joint": 432,
+ "lenient": {
+  "Robusto": 3,
+  "Probable": 2,
+  "Condicional": 11,
+  "Frágil": 0
+ },
+ "strict": {
+  "Robusto": 2,
+  "Probable": 1,
+  "Condicional": 10,
+  "Frágil": 3
+ },
+ "levels_by_e_cuts": {
+  "5/10/15": [
+   3,
+   2,
+   3,
+   8
+  ],
+  "4/8/12": [
+   3,
+   1,
+   4,
+   8
+  ],
+  "6/12/18": [
+   3,
+   5,
+   2,
+   6
+  ],
+  "5/10/20": [
+   3,
+   2,
+   5,
+   6
+  ]
+ },
+ "stci_by_emax": {
+  "0.15": 27.6,
+  "0.2": 35.7,
+  "0.25": 41.8,
+  "0.3": 46.3
+ },
+ "DQ_aggregation": {
+  "min": 0.562,
+  "geomean": 0.753,
+  "mean": 0.766
+ },
+ "DQ_aggregation_Q": {
+  "min": 0.75,
+  "geomean": 0.841,
+  "mean": 0.844
+ },
+ "DQ_labels_by_shift": {
+  "min": {
+   "-0.10": [
+    "Provisional alto",
+    "Concluyente"
+   ],
+   "-0.05": [
+    "Provisional alto",
+    "Concluyente"
+   ],
+   "+0.00": [
+    "Provisional bajo",
+    "Provisional alto"
+   ],
+   "+0.05": [
+    "Provisional bajo",
+    "Provisional alto"
+   ],
+   "+0.10": [
+    "Provisional bajo",
+    "Provisional alto"
+   ]
+  },
+  "geomean": {
+   "-0.10": [
+    "Concluyente",
+    "Concluyente"
+   ],
+   "-0.05": [
+    "Concluyente",
+    "Concluyente"
+   ],
+   "+0.00": [
+    "Provisional alto",
+    "Concluyente"
+   ],
+   "+0.05": [
+    "Provisional alto",
+    "Provisional alto"
+   ],
+   "+0.10": [
+    "Provisional alto",
+    "Provisional alto"
+   ]
+  },
+  "mean": {
+   "-0.10": [
+    "Concluyente",
+    "Concluyente"
+   ],
+   "-0.05": [
+    "Concluyente",
+    "Concluyente"
+   ],
+   "+0.00": [
+    "Provisional alto",
+    "Concluyente"
+   ],
+   "+0.05": [
+    "Provisional alto",
+    "Provisional alto"
+   ],
+   "+0.10": [
+    "Provisional alto",
+    "Provisional alto"
+   ]
+  }
+ },
+ "grey_possible": false
+}

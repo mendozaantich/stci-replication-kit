@@ -1,0 +1,325 @@
+{
+ "id": "UMTP_STCI_L0_register",
+ "version": "1.0 (draft)",
+ "purpose": "Inventory of every STCI input at evidence level L0, what public evidence exists today, and the route to L1-L3. Measurable inputs and policy choices are listed separately.",
+ "structural_note": "s* = sqrt(4*v*L*tau): v, L and tau enter only as the product v*L*tau, so a given relative error in any of them has the same effect on s* (half of it). B does not enter s*; it only moves the GAP review point.",
+ "measurable_inputs": [
+  {
+   "id": "I1",
+   "input": "Effective access speed v_ef",
+   "where": "node sheet v_ef_mph, 17 nodes",
+   "current": "4 (Hub-S) / 15 (Hub-M) / 20 (Hub-L) mph, tier default",
+   "level": "L0",
+   "effect": "s* proportional to sqrt(v); largest uncertainty: factor 2-3 depending on how non-drive riders are treated",
+   "evidence_now": [
+    {
+     "item": "Implied drive-access share per node = cars parked (CFCRC 2023 lot utilization x capacity) / estimated AM boarders: Maitland 0.89, Longwood 0.82, DeBary 0.74, Poinciana 0.73, Meadow Woods 0.71, Sand Lake Road 0.61, Lake Mary 0.50, Tupperware 0.49, Altamonte Springs 0.38, Sanford 0.34, Kissimmee 1.86 (anomaly, capped at 1)",
+     "source": "project file UMTP_train_level_access_estimate_v0.1.json",
+     "grade": "L2 estimate (node-level, public, indirect)"
+    },
+    {
+     "item": "TOD-area respondents: about two-thirds walk to the station vs 3.1% outside TOD areas (p.8)",
+     "source": "MetroPlan Orlando, SunRail TOD Report, Nov 2018",
+     "grade": "L1 (regional survey; the report warns of sampling and response bias)"
+    },
+    {
+     "item": "Design walking speed 3.5 ft/s (2.4 mph), slow 3.0 ft/s; bicycle near 10 mph",
+     "source": "TxDOT 19.2.1 citing MUTCD; Iowa DOT 12B-3",
+     "grade": "L1 design anchors, not local evidence"
+    },
+    {
+     "item": "CFCRC 2023-2025 lot utilization (visual, +/-2 pp), LYNX connectivity FY25 and station boardings Jul-Sep 2025: access mix varies strongly within tier (Sanford 16% lot use, bus ratio 1.17; Sand Lake 12% lot use). Variant Q (node-level v_ef): STCI 50.8 (46.7-54.8-63.6 MC) vs reference 36.1",
+     "source": "UMTP_STCI_CFCRC_2025-10_access_evidence_v0.1.json; UMTP_STCI_access_variant_Q_v0.1.json; UMTP_STCI_access_speed_note_v0.1_es.md",
+     "grade": "L1 (node-level counts, capacities unverified); not adopted as baseline"
+    }
+   ],
+   "gap": "Effective drive speed (assumed 20 mph, unsourced); the harmonic v_ef assumes every mode serves the same distance distribution, which overweights slow modes (walkers live closer); mode shares exist for 11 of 17 nodes",
+   "route": [
+    "L1 now: replace tier defaults by v_ef from the drive-share estimate with a stated interval (variants B and C give STCI 49.9 and 65.7)",
+    "L2: SunRail/CFCRC station-access or on-board survey by station (public records request); effective drive speed from FDOT/Orange County posted speeds and a network-time sample",
+    "L3: timed door-to-platform trips, at least 20 per mode"
+   ],
+   "priority": 1
+  },
+  {
+   "id": "I2",
+   "input": "Mean in-vehicle trip length L",
+   "where": "node sheet L_mi, 17 nodes; script BASE L=16.8",
+   "current": "16.8 mi for every node (range 15.4-17.0), NTD agency average passenger trip length",
+   "level": "L1 (agency-wide); node-level pattern not evidenced",
+   "effect": "same as v and tau",
+   "evidence_now": [
+    {
+     "item": "NTD SunRail (ID 40232) APTL = PMT/UPT: 15.37 mi (2014), 17.04 (2022), 16.79 (2023); national commuter-rail APTL 23.0 mi (2025) as context only",
+     "source": "FTA NTD Annual Agency Profiles 2014, 2022, 2023",
+     "grade": "L1 (agency-wide, public)"
+    },
+    {
+     "item": "LODES 8 Primary Jobs 2023 commute market by station: system mean 8.4 mi (6.3-8.6 across radii), beta about 0.11 (0.103-0.123); lower bound for rider trip length (all-mode, includes short trips); LODES/NTD factor about 2.0",
+     "source": "UMTP_STCI_LODES_station_evidence_v0.1.json",
+     "grade": "L1 derived, lower bound; pattern used only as variant P"
+    },
+    {
+     "item": "SUPERSEDED (pre-NTD bound): System mean L bounded by two trip models over the 17 stations, weighted by FY2027 Q1 boardings: gravity model over all station pairs 17.0 / 14.1 / 11.8 / 9.5 mi (beta 0 / 0.03 / 0.06 / 0.10 per mile); center-bound extreme 15.9 mi. The 15 mi default lies inside 9.5-17 mi",
+     "source": "FY2027 Q1 boardings by station (SunRail ridership PDFs), station coordinates, script umtp_stci_l0_variants.py",
+     "grade": "L1 derived, model-bounded; trips are not assumed to go to the centre"
+    },
+    {
+     "item": "SUPERSEDED (pre-NTD bound): Per-node L under the gravity model (beta 0.03): DeLand 30.0, DeBary 20.2, Sanford 17.7, Longwood 12.9, Winter Park 10.2, LYNX Central 9.7, Orlando Health 9.3, Meadow Woods 13.7, Kissimmee 17.7, Poinciana 21.6 mi",
+     "source": "same",
+     "grade": "L1 derived"
+    },
+    {
+     "item": "SUPERSEDED (pre-NTD bound): Equal attraction at every station (no centre premium, bounds employment clusters away from the centre): system mean L 17.4 / 14.3 / 11.9 / 9.6 mi for beta 0 / 0.03 / 0.06 / 0.10, almost the same as with boardings as attraction",
+     "source": "script umtp_stci_l0_variants.py variants L-O",
+     "grade": "L1 derived, bound"
+    }
+   ],
+   "gap": "Per-node L pattern is not independently evidenced; needs station-pair ridership or rider OD (L2/L3). NTD 2024 and 2025 profiles not yet incorporated.",
+   "route": [
+    "L2: station-to-station ridership or fare-zone OD from SunRail/CFCRC (records request)",
+    "L3: rider OD survey",
+    "Optional: add NTD 2024 and 2025 APTL to the range"
+   ],
+   "priority": 2
+  },
+  {
+   "id": "I3",
+   "input": "Time lost per stop tau",
+   "where": "node sheet tau_min, 17 nodes",
+   "current": "3.0 min at all nodes (range 2.3-3.8)",
+   "level": "L1",
+   "effect": "same as v and L",
+   "evidence_now": [
+    {
+     "item": "SunRail GTFS (public schedule feed, weekday): scheduled dwell 0.5 min; run time vs route distance OLS run_min = 2.53 + 0.902*mi (R2 0.84), intercept 90% bootstrap CI 1.83-3.28 min; cruise speed implied 66.6 mph (CI 54.6-77.1)",
+     "source": "SunRail GTFS feed (file supplied by the author)",
+     "grade": "L1 (scheduled, not observed); intercept includes timetable slack, so tau is an upper-biased bound"
+    },
+    {
+     "item": "Dwell values in the transit capacity manual: 30 s base (illustration, not a SunRail value)",
+     "source": "TCRP Report 165 Ch.3",
+     "grade": "plausibility only"
+    }
+   ],
+   "gap": "separate timetable slack from kinematic loss: observed run and dwell times (AVL/OTP) or rolling-stock acceleration and braking data",
+   "route": [
+    "L2: attach the GTFS zip -> scheduled dwell and cruise speed per segment; add V/(2a)+V/(2d) with a published acceleration rate",
+    "L3: observed dwell from AVL or stopwatch at the platform. Use only public vehicle data; no confidential or proprietary data of any organization"
+   ],
+   "priority": 3,
+   "decision": "2026-10-18: tau = 3.0 min central, 2.3-3.8 min as sensitivity (author)"
+  },
+  {
+   "id": "I4",
+   "input": "Access time budget B (P50 and P15)",
+   "where": "node sheet B_min_P50 (10 car / 15 walk-bike S), B_min_P15 empty, 17 nodes",
+   "current": "10 min car; 15 min Hub-S",
+   "level": "L0",
+   "effect": "does not change s*; sets the access cap s_cap = 2*v*B and the GAP review point (1 to 4 GAP segments for B 30% above or below)",
+   "evidence_now": [
+    {
+     "item": "Park-and-ride users typically willing to drive 10-15 min; 68.0% of respondents driving to a station more than once a week live within a 10-minute drive; most people unwilling to walk more than half a mile or about 10 minutes; three-quarters of daily walkers live within a 10-minute walk (pp.7-8)",
+     "source": "MetroPlan Orlando, SunRail TOD Report, Nov 2018",
+     "grade": "L1 regional survey (TOD-area respondents; likely overstates)"
+    }
+   ],
+   "gap": "Distribution not published: 68% within 10 min means the P50 is at or below 10 min, but its value and the P15 are unknown",
+   "route": [
+    "L1 now: car B P50 = 10 min recorded as an upper bound; walk 10 min",
+    "L2: station-level access-time data from the survey microdata (records request)",
+    "L3: intercept survey, P50 and P15 per node"
+   ],
+   "priority": 4
+  },
+  {
+   "id": "I5",
+   "input": "Hub size and context class",
+   "where": "node sheet hub_size (17, haversine tier proxy), context_class (empty)",
+   "current": "Hub-S up to 10 mi, Hub-M 10-15 mi, Hub-L over 15 mi from downtown Orlando (28.543, -81.381)",
+   "level": "L0",
+   "effect": "selects the default v, tau; no direct effect once v_ef is node-calibrated",
+   "evidence_now": [
+    {
+     "item": "Location type vs density and arrival mode (CBD, central city 8,000-20,000/sq mi, inner suburbs 4,000-6,000, outer suburbs 2,500-4,000)",
+     "source": "TCRP Report 153 Exhibit 1-1",
+     "grade": "L1 reference"
+    }
+   ],
+   "gap": "Distance proxy, not density; ACS tract density by station not yet computed",
+   "route": [
+    "L2: ACS B01003 and tract area for the station catchment, classes by the density cut-offs the city sets",
+    "L3: walk the catchment"
+   ],
+   "priority": 5
+  },
+  {
+   "id": "I6",
+   "input": "Cap speed v_cap and slow-user speed",
+   "where": "node sheet v_cap_mph (17), slow_user_v_mph (8 L0, 9 empty)",
+   "current": "tier defaults",
+   "level": "L0",
+   "effect": "GAP only (v_cap) and slow-user sensitivity",
+   "evidence_now": [
+    {
+     "item": "Pedestrian 3.0 ft/s or less where older adults and people with disabilities are many; range 2.5-6.0 ft/s",
+     "source": "TxDOT; TRB/NAP citing AASHTO",
+     "grade": "L1 anchors"
+    }
+   ],
+   "gap": "Local slow-user speed per node",
+   "route": [
+    "L2: catchment age and disability shares (ACS) to pick the anchor",
+    "L3: timed slow-user walks"
+   ],
+   "priority": 6
+  },
+  {
+   "id": "I7",
+   "input": "Catchment weights",
+   "where": "script W dictionary (end-station boardings as proxy)",
+   "current": "FY2027 Q1 boardings, preliminary",
+   "level": "L2 as data, proxy as construct",
+   "effect": "weighted STCI only (61.2 vs 61.0)",
+   "evidence_now": [],
+   "gap": "Boardings are not catchment population",
+   "route": [
+    "L2: ACS population within the node catchment"
+   ],
+   "priority": 7
+  },
+  {
+   "id": "I8",
+   "input": "Station coordinates",
+   "where": "node sheet lat/lon and script ST table",
+   "current": "SunRail GTFS stops.txt agency coordinates, all 17 stations",
+   "level": "P1",
+   "effect": "segment length s (direct)",
+   "evidence_now": [
+    {
+     "item": "Agency-published station coordinates in the SunRail GTFS feed (stops.txt), all 17 stations; replaces 14 Census-geocoded points and 3 OSM points (Lake Mary differed by 2,460 ft)",
+     "source": "SunRail GTFS feed",
+     "grade": "P1"
+    }
+   ],
+   "gap": "straight line vs route distance (route 61.3 mi vs 57.5 mi straight-line)",
+   "route": [
+    "Use network or GTFS shape distance; route distance by segment is available from the GTFS shapes (e.g. DeBary-DeLand 11.89 mi)"
+   ],
+   "priority": 3
+  }
+ ],
+ "policy_choices_not_evidence": [
+  {
+   "input": "Tolerance epsilon (5%)",
+   "note": "A choice; justify by the minutes it protects (band 0.73-1.37 s*), not by data; keep recorded with its reason"
+  },
+  {
+   "input": "Score limit e_max (25%, range 15-35%)",
+   "note": "A choice; report the range; the ordering of segments is unchanged between 15% and 25% (Spearman 0.992 in the Monte Carlo)"
+  },
+  {
+   "input": "Severity cut-offs 5/10/15% on e",
+   "note": "Design values calibrated on the SunRail baseline; untested on a second corridor; relate to minutes per rider (about 0.4-0.75, 0.8-1.5, 1.2-2.3 min)"
+  },
+  {
+   "input": "Ratio k (1.6/1.5) and time cap T_cap (60 operative, 30 reference)",
+   "note": "Ladders with a selection rule recorded before new data; k rests on an aggregate ratio that does not separate high- from low-transit metros (rank correlation 0.04)"
+  },
+  {
+   "input": "Lot-fill window (90% at 9 a.m. sustained)",
+   "note": "90% at 9 a.m. is a TCRP 153 benchmark; the sustained window has no source and is set from the local baseline"
+  }
+ ],
+ "structural_variants_exploratory": {
+  "script": "umtp_stci_l0_variants.py",
+  "variants": "A baseline (tier v; L=16.8 NTD); B,C v_ef from drive-share estimate; D,E,F center-bound L; G-J gravity beta 0/0.03/0.06/0.10; K=C+H; L-O equal attraction; P = LODES 8 per-node L scaled to 16.8",
+  "stci_by_variant": {
+   "A": {
+    "stci": 36.1,
+    "in_band": 2
+   },
+   "B": {
+    "stci": 62.0,
+    "in_band": 8
+   },
+   "C": {
+    "stci": 54.5,
+    "in_band": 6
+   },
+   "D": {
+    "stci": 52.4,
+    "in_band": 6
+   },
+   "E": {
+    "stci": 67.4,
+    "in_band": 8
+   },
+   "F": {
+    "stci": 70.5,
+    "in_band": 10
+   },
+   "G": {
+    "stci": 41.2,
+    "in_band": 3
+   },
+   "H": {
+    "stci": 46.2,
+    "in_band": 3
+   },
+   "I": {
+    "stci": 51.3,
+    "in_band": 6
+   },
+   "J": {
+    "stci": 57.5,
+    "in_band": 8
+   },
+   "K": {
+    "stci": 65.0,
+    "in_band": 7
+   },
+   "L": {
+    "stci": 41.8,
+    "in_band": 4
+   },
+   "M": {
+    "stci": 46.2,
+    "in_band": 3
+   },
+   "N": {
+    "stci": 52.0,
+    "in_band": 5
+   },
+   "O": {
+    "stci": 58.2,
+    "in_band": 8
+   },
+   "P": {
+    "stci": 37.1,
+    "in_band": 6
+   },
+   "Q": {
+    "stci": 50.8,
+    "in_band": 5,
+    "note": "node-level v_ef from CFCRC 2023-2025; sensitivity only"
+   }
+  },
+  "not_robust": "DeLand - DeBary is in band in nine of fifteen and above in six (the drive-share speed variants); DeBary - Sanford is below in eleven of fifteen",
+  "reading": "Quote flags and the four-number report, not the score, until v, L and tau reach L2",
+  "segments_same_band_in_all_fifteen": [
+   "LYNX Central - Church Street (below, e 24-78%)",
+   "Church Street - Orlando Health (below, 13-57%)",
+   "Orlando Health - Sand Lake Road (above, 47-122%)",
+   "Sand Lake Road - Meadow Woods (above, 12-66%)"
+  ],
+  "tau_min_used": 3.0,
+  "persistent_all_15": "LYNX Central-Church Street (below), Church Street-Orlando Health (below), Orlando Health-Sand Lake Road (above)"
+ },
+ "limits": [
+  "All variants use straight-line distance; trip patterns are bounded by a gravity model and a center-bound extreme, not observed",
+  "Drive-access share is an indirect estimate; Kissimmee lot is used well beyond morning rail commuting",
+  "MetroPlan TOD report is a 2018 survey of TOD-area respondents with stated response bias",
+  "GTFS and TCRP 165 Ch.8 could not be read in this workspace"
+ ]
+}

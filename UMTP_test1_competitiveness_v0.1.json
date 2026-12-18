@@ -1,0 +1,656 @@
+{
+ "id": "UMTP_test1_competitiveness_v0.1",
+ "date": "2026-10-11",
+ "status": "MEASURED (aggregate ratio); matched-OD test NOT yet computed",
+ "definition": "ratio = mean one-way travel time of public-transit commuters / mean travel time of drive-alone commuters, same geography and period (aggregate, not matched origin-destination)",
+ "sources": {
+  "B08136": "ACS aggregate travel time to work by means (minutes); mean = aggregate / workers by mode from B08301",
+  "B08301": "ACS workers by means of transportation",
+  "B08134": "ACS means of transportation by travel-time bin (tract level, used for rings)",
+  "retrieval": "data.census.gov table API, 2026-10-11 (no key); ACS 5-year 2019-2023 and 1-year 2024",
+  "moe": "90% margins of error; ratio MOE by relative-error propagation"
+ },
+ "geographies_means": {
+  "5Y2023": {
+   "US": {
+    "drive_alone": {
+     "mean_min": 25.8,
+     "moe90": 0.0,
+     "workers": 110653318
+    },
+    "transit_all": {
+     "mean_min": 49.7,
+     "moe90": 0.3,
+     "workers": 5528841,
+     "ratio_to_drive_alone": 1.93,
+     "ratio_moe90": 0.01
+    },
+    "bus": {
+     "mean_min": 45.7,
+     "moe90": 0.4,
+     "workers": 2629321,
+     "ratio_to_drive_alone": 1.77,
+     "ratio_moe90": 0.02
+    },
+    "commuter_rail": {
+     "mean_min": 78.7,
+     "moe90": 1.3,
+     "workers": 569246,
+     "ratio_to_drive_alone": 3.05,
+     "ratio_moe90": 0.05
+    }
+   },
+   "FL": {
+    "drive_alone": {
+     "mean_min": 27.8,
+     "moe90": 0.1,
+     "workers": 7270422
+    },
+    "transit_all": {
+     "mean_min": 46.8,
+     "moe90": 2.5,
+     "workers": 125364,
+     "ratio_to_drive_alone": 1.68,
+     "ratio_moe90": 0.09
+    },
+    "bus": {
+     "mean_min": 46.0,
+     "moe90": 2.7,
+     "workers": 107498,
+     "ratio_to_drive_alone": 1.65,
+     "ratio_moe90": 0.1
+    },
+    "commuter_rail": {
+     "mean_min": 80.9,
+     "moe90": 16.2,
+     "workers": 5492,
+     "ratio_to_drive_alone": 2.91,
+     "ratio_moe90": 0.58
+    }
+   },
+   "MSA": {
+    "drive_alone": {
+     "mean_min": 29.2,
+     "moe90": 0.4,
+     "workers": 946005
+    },
+    "transit_all": {
+     "mean_min": 51.1,
+     "moe90": 8.1,
+     "workers": 14267,
+     "ratio_to_drive_alone": 1.75,
+     "ratio_moe90": 0.28
+    },
+    "bus": {
+     "mean_min": 49.9,
+     "moe90": 8.6,
+     "workers": 12909,
+     "ratio_to_drive_alone": 1.71,
+     "ratio_moe90": 0.3
+    },
+    "commuter_rail": {
+     "mean_min": 75.1,
+     "moe90": 40.5,
+     "workers": 709,
+     "ratio_to_drive_alone": 2.57,
+     "ratio_moe90": 1.39
+    }
+   },
+   "Orange": {
+    "drive_alone": {
+     "mean_min": 27.9,
+     "moe90": 0.6,
+     "workers": 509340
+    },
+    "transit_all": {
+     "mean_min": 47.4,
+     "moe90": 6.3,
+     "workers": 10700,
+     "ratio_to_drive_alone": 1.7,
+     "ratio_moe90": 0.23
+    },
+    "bus": {
+     "mean_min": 47.4,
+     "moe90": 6.7,
+     "workers": 10213,
+     "ratio_to_drive_alone": 1.7,
+     "ratio_moe90": 0.24
+    },
+    "commuter_rail": {
+     "mean_min": 46.3,
+     "moe90": 45.3,
+     "workers": 170,
+     "ratio_to_drive_alone": 1.66,
+     "ratio_moe90": 1.62
+    }
+   },
+   "Seminole": {
+    "drive_alone": {
+     "mean_min": 26.9,
+     "moe90": 0.8,
+     "workers": 171246
+    },
+    "transit_all": {
+     "mean_min": 59.1,
+     "moe90": 21.8,
+     "workers": 1342,
+     "ratio_to_drive_alone": 2.2,
+     "ratio_moe90": 0.81
+    },
+    "bus": {
+     "mean_min": 43.3,
+     "moe90": 23.0,
+     "workers": 746,
+     "ratio_to_drive_alone": 1.61,
+     "ratio_moe90": 0.86
+    },
+    "commuter_rail": {
+     "mean_min": 92.8,
+     "moe90": 66.5,
+     "workers": 392,
+     "ratio_to_drive_alone": 3.45,
+     "ratio_moe90": 2.47
+    }
+   },
+   "Osceola": {
+    "drive_alone": {
+     "mean_min": 35.0,
+     "moe90": 1.6,
+     "workers": 142108
+    },
+    "transit_all": {
+     "mean_min": 65.2,
+     "moe90": 47.8,
+     "workers": 2012,
+     "ratio_to_drive_alone": 1.86,
+     "ratio_moe90": 1.37
+    },
+    "bus": {
+     "mean_min": 67.1,
+     "moe90": 55.7,
+     "workers": 1737,
+     "ratio_to_drive_alone": 1.92,
+     "ratio_moe90": 1.59
+    },
+    "commuter_rail": {
+     "mean_min": 61.0,
+     "moe90": 72.1,
+     "workers": 147,
+     "ratio_to_drive_alone": 1.74,
+     "ratio_moe90": 2.06
+    }
+   }
+  },
+  "1Y2024": {
+   "US": {
+    "drive_alone": {
+     "mean_min": 26.5,
+     "moe90": 0.1,
+     "workers": 114469546
+    },
+    "transit_all": {
+     "mean_min": 49.5,
+     "moe90": 0.6,
+     "workers": 6097425,
+     "ratio_to_drive_alone": 1.87,
+     "ratio_moe90": 0.02
+    },
+    "bus": {
+     "mean_min": 45.5,
+     "moe90": 0.9,
+     "workers": 2771518,
+     "ratio_to_drive_alone": 1.72,
+     "ratio_moe90": 0.03
+    },
+    "commuter_rail": {
+     "mean_min": 78.4,
+     "moe90": 2.6,
+     "workers": 677146,
+     "ratio_to_drive_alone": 2.96,
+     "ratio_moe90": 0.1
+    }
+   },
+   "FL": {
+    "drive_alone": {
+     "mean_min": 28.9,
+     "moe90": 0.3,
+     "workers": 7654292
+    },
+    "transit_all": {
+     "mean_min": 48.6,
+     "moe90": 4.2,
+     "workers": 143155,
+     "ratio_to_drive_alone": 1.68,
+     "ratio_moe90": 0.15
+    },
+    "bus": {
+     "mean_min": 46.4,
+     "moe90": 4.4,
+     "workers": 117108,
+     "ratio_to_drive_alone": 1.61,
+     "ratio_moe90": 0.15
+    },
+    "commuter_rail": {
+     "mean_min": 80.3,
+     "moe90": 24.8,
+     "workers": 8714,
+     "ratio_to_drive_alone": 2.78,
+     "ratio_moe90": 0.86
+    }
+   },
+   "MSA": {
+    "drive_alone": {
+     "mean_min": 28.8,
+     "moe90": 0.9,
+     "workers": 1024697
+    },
+    "transit_all": {
+     "mean_min": 64.3,
+     "moe90": 20.3,
+     "workers": 15905,
+     "ratio_to_drive_alone": 2.23,
+     "ratio_moe90": 0.71
+    },
+    "bus": {
+     "mean_min": 61.6,
+     "moe90": 22.9,
+     "workers": 13472,
+     "ratio_to_drive_alone": 2.14,
+     "ratio_moe90": 0.8
+    },
+    "commuter_rail": {
+     "mean_min": 76.3,
+     "moe90": 63.1,
+     "workers": 2043,
+     "ratio_to_drive_alone": 2.65,
+     "ratio_moe90": 2.19
+    }
+   }
+  }
+ },
+ "orlando_corridor_rings_5y2023": {
+  "top_bin_midpoint_assumed": 75,
+  "calibration_factor": {
+   "alone": 0.9367658842639944,
+   "transit": 1.0777210190555584
+  },
+  "rings": {
+   "R1": {
+    "alone": {
+     "workers": 94896,
+     "mean_min": 26.5,
+     "moe90": 0.6,
+     "top_bin_sens": [
+      25.9,
+      27.4
+     ],
+     "share_60plus_pct": 6.5
+    },
+    "transit": {
+     "workers": 1144,
+     "mean_min": 53.9,
+     "moe90": 11.5,
+     "top_bin_sens": [
+      50.2,
+      59.4
+     ],
+     "share_60plus_pct": 34.4
+    },
+    "ratio": 2.03,
+    "ratio_moe90": 0.44,
+    "ratio_range_top_bin_sens": [
+     1.83,
+     2.29
+    ],
+    "transit_share_of_commuters_pct": 1.19
+   },
+   "R2": {
+    "alone": {
+     "workers": 178459,
+     "mean_min": 27.9,
+     "moe90": 0.5,
+     "top_bin_sens": [
+      27.1,
+      29.0
+     ],
+     "share_60plus_pct": 7.9
+    },
+    "transit": {
+     "workers": 3699,
+     "mean_min": 59.3,
+     "moe90": 6.6,
+     "top_bin_sens": [
+      54.1,
+      67.2
+     ],
+     "share_60plus_pct": 48.4
+    },
+    "ratio": 2.13,
+    "ratio_moe90": 0.24,
+    "ratio_range_top_bin_sens": [
+     1.87,
+     2.48
+    ],
+    "transit_share_of_commuters_pct": 2.03
+   }
+  },
+  "bin_midpoints": [
+   7,
+   12,
+   17,
+   22,
+   27,
+   32,
+   40,
+   52
+  ]
+ },
+ "metro_reference_1y2024": [
+  {
+   "metro": "NYC",
+   "drive_alone": 30.8,
+   "transit": 52.2,
+   "ratio": 1.69,
+   "ratio_moe90": 0.04,
+   "transit_share_pct": 31.22,
+   "transit_workers": 2668241
+  },
+  {
+   "metro": "SF",
+   "drive_alone": 31.1,
+   "transit": 48.9,
+   "ratio": 1.57,
+   "ratio_moe90": 0.09,
+   "transit_share_pct": 13.46,
+   "transit_workers": 261280
+  },
+  {
+   "metro": "Boston",
+   "drive_alone": 30.7,
+   "transit": 48.5,
+   "ratio": 1.58,
+   "ratio_moe90": 0.09,
+   "transit_share_pct": 11.64,
+   "transit_workers": 266160
+  },
+  {
+   "metro": "DC",
+   "drive_alone": 32.7,
+   "transit": 48.0,
+   "ratio": 1.47,
+   "ratio_moe90": 0.09,
+   "transit_share_pct": 11.27,
+   "transit_workers": 311542
+  },
+  {
+   "metro": "Chicago",
+   "drive_alone": 29.7,
+   "transit": 48.7,
+   "ratio": 1.64,
+   "ratio_moe90": 0.08,
+   "transit_share_pct": 10.63,
+   "transit_workers": 430347
+  },
+  {
+   "metro": "Philadelphia",
+   "drive_alone": 28.8,
+   "transit": 47.1,
+   "ratio": 1.63,
+   "ratio_moe90": 0.12,
+   "transit_share_pct": 8.66,
+   "transit_workers": 232797
+  },
+  {
+   "metro": "Seattle",
+   "drive_alone": 29.5,
+   "transit": 45.0,
+   "ratio": 1.53,
+   "ratio_moe90": 0.13,
+   "transit_share_pct": 7.68,
+   "transit_workers": 136715
+  },
+  {
+   "metro": "Portland",
+   "drive_alone": 25.0,
+   "transit": 42.2,
+   "ratio": 1.69,
+   "ratio_moe90": 0.26,
+   "transit_share_pct": 4.3,
+   "transit_workers": 45302
+  },
+  {
+   "metro": "Baltimore",
+   "drive_alone": 29.9,
+   "transit": 55.2,
+   "ratio": 1.85,
+   "ratio_moe90": 0.29,
+   "transit_share_pct": 4.09,
+   "transit_workers": 51350
+  },
+  {
+   "metro": "LA",
+   "drive_alone": 30.4,
+   "transit": 50.1,
+   "ratio": 1.65,
+   "ratio_moe90": 0.11,
+   "transit_share_pct": 4.06,
+   "transit_workers": 222331
+  },
+  {
+   "metro": "Pittsburgh",
+   "drive_alone": 26.3,
+   "transit": 41.9,
+   "ratio": 1.59,
+   "ratio_moe90": 0.27,
+   "transit_share_pct": 4.04,
+   "transit_workers": 40967
+  },
+  {
+   "metro": "Miami",
+   "drive_alone": 30.1,
+   "transit": 49.8,
+   "ratio": 1.66,
+   "ratio_moe90": 0.22,
+   "transit_share_pct": 3.09,
+   "transit_workers": 85833
+  },
+  {
+   "metro": "SaltLake",
+   "drive_alone": 22.9,
+   "transit": 41.9,
+   "ratio": 1.83,
+   "ratio_moe90": 0.49,
+   "transit_share_pct": 2.96,
+   "transit_workers": 17270
+  },
+  {
+   "metro": "Denver",
+   "drive_alone": 27.3,
+   "transit": 46.2,
+   "ratio": 1.69,
+   "ratio_moe90": 0.3,
+   "transit_share_pct": 2.69,
+   "transit_workers": 35434
+  },
+  {
+   "metro": "Minneapolis",
+   "drive_alone": 24.0,
+   "transit": 40.1,
+   "ratio": 1.67,
+   "ratio_moe90": 0.28,
+   "transit_share_pct": 2.57,
+   "transit_workers": 42552
+  },
+  {
+   "metro": "SanDiego",
+   "drive_alone": 26.4,
+   "transit": 44.8,
+   "ratio": 1.69,
+   "ratio_moe90": 0.31,
+   "transit_share_pct": 2.26,
+   "transit_workers": 31789
+  },
+  {
+   "metro": "Sacramento",
+   "drive_alone": 27.7,
+   "transit": 52.7,
+   "ratio": 1.9,
+   "ratio_moe90": 0.45,
+   "transit_share_pct": 2.13,
+   "transit_workers": 20370
+  },
+  {
+   "metro": "Atlanta",
+   "drive_alone": 32.4,
+   "transit": 49.1,
+   "ratio": 1.52,
+   "ratio_moe90": 0.28,
+   "transit_share_pct": 1.97,
+   "transit_workers": 52283
+  },
+  {
+   "metro": "StLouis",
+   "drive_alone": 25.1,
+   "transit": 54.9,
+   "ratio": 2.18,
+   "ratio_moe90": 0.5,
+   "transit_share_pct": 1.91,
+   "transit_workers": 23530
+  },
+  {
+   "metro": "Houston",
+   "drive_alone": 31.0,
+   "transit": 49.1,
+   "ratio": 1.58,
+   "ratio_moe90": 0.23,
+   "transit_share_pct": 1.9,
+   "transit_workers": 62684
+  },
+  {
+   "metro": "Austin",
+   "drive_alone": 28.3,
+   "transit": 37.9,
+   "ratio": 1.34,
+   "ratio_moe90": 0.46,
+   "transit_share_pct": 1.87,
+   "transit_workers": 20304
+  },
+  {
+   "metro": "SanAntonio",
+   "drive_alone": 27.7,
+   "transit": 43.3,
+   "ratio": 1.56,
+   "ratio_moe90": 0.48,
+   "transit_share_pct": 1.67,
+   "transit_workers": 19297
+  },
+  {
+   "metro": "Phoenix",
+   "drive_alone": 27.5,
+   "transit": 46.2,
+   "ratio": 1.68,
+   "ratio_moe90": 0.39,
+   "transit_share_pct": 1.49,
+   "transit_workers": 31474
+  },
+  {
+   "metro": "Charlotte",
+   "drive_alone": 27.6,
+   "transit": 39.5,
+   "ratio": 1.43,
+   "ratio_moe90": 0.34,
+   "transit_share_pct": 1.35,
+   "transit_workers": 16463
+  },
+  {
+   "metro": "Orlando",
+   "drive_alone": 28.8,
+   "transit": 64.3,
+   "ratio": 2.23,
+   "ratio_moe90": 0.71,
+   "transit_share_pct": 1.29,
+   "transit_workers": 15905
+  },
+  {
+   "metro": "Riverside",
+   "drive_alone": 34.0,
+   "transit": 60.9,
+   "ratio": 1.79,
+   "ratio_moe90": 0.4,
+   "transit_share_pct": 1.03,
+   "transit_workers": 19607
+  },
+  {
+   "metro": "Nashville",
+   "drive_alone": 28.9,
+   "transit": 38.0,
+   "ratio": 1.32,
+   "ratio_moe90": 0.47,
+   "transit_share_pct": 0.99,
+   "transit_workers": 9404
+  },
+  {
+   "metro": "Detroit",
+   "drive_alone": 26.5,
+   "transit": 39.4,
+   "ratio": 1.48,
+   "ratio_moe90": 0.46,
+   "transit_share_pct": 0.97,
+   "transit_workers": 17684
+  },
+  {
+   "metro": "Raleigh",
+   "drive_alone": 27.3,
+   "transit": 36.5,
+   "ratio": 1.34,
+   "ratio_moe90": 0.89,
+   "transit_share_pct": 0.8,
+   "transit_workers": 5067
+  },
+  {
+   "metro": "Dallas",
+   "drive_alone": 29.0,
+   "transit": 46.9,
+   "ratio": 1.62,
+   "ratio_moe90": 0.36,
+   "transit_share_pct": 0.75,
+   "transit_workers": 27096
+  },
+  {
+   "metro": "Indianapolis",
+   "drive_alone": 26.1,
+   "transit": 51.8,
+   "ratio": 1.99,
+   "ratio_moe90": 0.99,
+   "transit_share_pct": 0.64,
+   "transit_workers": 6126
+  }
+ ],
+ "metro_reference_note": "30 large metros (Tampa, Las Vegas, Cincinnati, Kansas City, Columbus, Jacksonville, Cleveland not retrieved). Spearman rank correlation between ratio and transit share = 0.06 (rho 0.058, p = 0.758, n = 31; corrected 2026-12-10 from 0.04, which was not reproducible): the aggregate ratio does not separate high-transit from low-transit metros.",
+ "rings_method": "149 tracts (Ring 1 = 54, Ring 2 exclusive = 95; Lake County tracts excluded as in baseline v0.1); bins from B08134 (<10, 10-14, ..., 45-59, 60+) with midpoints 7,12,17,22,27,32,40,52 and 75 for 60+ (sensitivity 65-90); calibration factor = published MSA mean / binned MSA mean per mode (alone 0.937, transit 1.078); MOE by RSS of bin MOEs",
+ "findings": {
+  "orlando_msa_5y2023": "1.75 +/- 0.28",
+  "orlando_msa_1y2024": "2.23 +/- 0.71 (wide)",
+  "florida": "1.68",
+  "united_states": "1.87-1.93",
+  "ring1": "2.03 +/- 0.44 (transit n=1,144; 1.2% of commuters)",
+  "ring2": "2.13 +/- 0.24 (transit n=3,699; 2.0%)",
+  "best_large_metros": "1.47-1.58 (DC, Seattle, SF, Boston; Atlanta 1.52 with +/-0.28)",
+  "nyc": 1.69
+ },
+ "implication_for_k": {
+  "status_quo_orlando_rings": "~2.0",
+  "reference_target": "~1.6 (a 22% cut on 2.03 gives 1.58, the FSIP aspiration, and sits at the level of the best large metros)",
+  "stretch": "~1.5",
+  "caveats": [
+   "aggregate ratio mixes different people and trips (selection); it is a gross gap indicator, not the acceptance test",
+   "ratio does not discriminate transit share across metros, so k cannot be calibrated from metro means alone",
+   "ring transit samples are small (1,144 and 3,699 workers); differences between rings are within MOE",
+   "SunRail commuter-rail mean is too noisy at MSA level (MSA ratio 2.6 +/- 1.4)"
+  ]
+ },
+ "next": [
+  "matched-OD test: sample OD pairs between ring tracts and employment centres; transit door-to-door from GTFS (access+wait+in-vehicle+transfer+egress) vs car time from a public routing engine (peak and off-peak); previous network routing was blocked (gtfs_access_screening v0.3)",
+  "repeat with 5-year 2024 when released; add Tampa, Jacksonville, Las Vegas"
+ ]
+}
