@@ -18,7 +18,7 @@ python3 verify_kit.py      # Windows: py verify_kit.py
 
 It checks every file against `MANIFEST_sha256.txt` and reproduces the article's headline results. Full guide: [INSTALL_en.md](INSTALL_en.md) · [INSTALL_es.md](INSTALL_es.md). The cards application is in [`app/`](app/) (open the HTML file in a browser; Spanish and English).
 
-GTFS feeds are not redistributed; their URL, feed version and SHA-256 are in `fuentes_gtfs_manifest.json`.
+GTFS feeds are not redistributed; their URL, feed version and SHA-256 are in `fuentes_gtfs_manifest.json` (SunRail: see provenance below).
 
 ### SunRail GTFS provenance
 
