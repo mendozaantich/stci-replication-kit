@@ -20,6 +20,14 @@ It checks every file against `MANIFEST_sha256.txt` and reproduces the article's 
 
 GTFS feeds are not redistributed; their URL, feed version and SHA-256 are in `fuentes_gtfs_manifest.json`.
 
+### SunRail GTFS provenance
+
+Same text as the Notes of the Zenodo record:
+
+> SunRail GTFS: identified as Mobility Database dataset mdb-626-202609290129 (archived 2026-09-29; service 2025-12-01 to 2026-12-31; SHA-256 7f8b62c9d356c0092399e7404f22db17ccc2406571d7788628f43e8c00202fd9), the only SunRail version archived between 2026-09-29 and 2026-12-15, which covers the October 2026 retrieval. Identified by retrieval date; the working copy was not retained, so byte identity is not verified. Supersedes "PENDING" in fuentes_gtfs_manifest.json; to be added to the manifest in v1.4.
+
+Archived copy: https://files.mobilitydatabase.org/mdb-626/mdb-626-202609290129/mdb-626-202609290129.zip
+
 ## Licence
 
 Not open source. **Software:** PolyForm Noncommercial License 1.0.0. **Documents:** CC BY-NC 4.0. Both carry an **Additional Permission** for free use by U.S. federal, state, tribal, territorial and local public bodies and U.S. academic institutions; contractors may use the work only within services to them and may not charge for the work itself. Any commercial version needs a prior written agreement with the author (mendozaantich@outlook.com). Full terms: [LICENSE](LICENSE). GitHub shows this licence as "Other" because PolyForm is not in its list.
